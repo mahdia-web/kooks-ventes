@@ -170,23 +170,18 @@ model ProductSalesPrice {
 // Permet de tracker les VOLUMES (nb de colis) et les produits les plus vendus
 // SANS additionner le CA (qui est déjà dans la table Sale)
 model VolumeSale {
-  id               String   @id @default(cuid())
-  date             DateTime
-  month            Int
-  year             Int
-  enseigne         String   // nom du client
-  productLabel     String   // libellé complet (ex: "ORIGINAL COOKIE (LOT 2)")
-  parfum           String?  // extrait: "Original", "Crispy Choco", etc.
-  format           String?  // extrait: "LOT 2", "BOX 9", etc.
-  quantity         Int      // quantité vendue (nb de colis)
-  unitPrice        Float?   // PU HT (prix unitaire)
-  factureRef       String?  // numéro de facture
-  createdAt        DateTime @default(now())
-  // Clé de déduplication : évite les ré-imports. calculée côté application
-  // (hash date+enseigne+label+qty+pu) et vérifiée avant insertion. Pas de
-  // contrainte @unique côté DB pour éviter une migration risquée ; la dédup
-  // se fait en lisant les clés existantes avant createMany (comme Sale).
-  deduplicationKey String?
+  id           String   @id @default(cuid())
+  date         DateTime
+  month        Int
+  year         Int
+  enseigne     String   // nom du client
+  productLabel String   // libellé complet (ex: "ORIGINAL COOKIE (LOT 2)")
+  parfum       String?  // extrait: "Original", "Crispy Choco", etc.
+  format       String?  // extrait: "LOT 2", "BOX 9", etc.
+  quantity     Int      // quantité vendue (nb de colis)
+  unitPrice    Float?   // PU HT (prix unitaire)
+  factureRef   String?  // numéro de facture
+  createdAt    DateTime @default(now())
 
   @@index([year, month])
   @@index([enseigne])

@@ -306,32 +306,28 @@ export async function POST(req: NextRequest) {
       // Facture
       const factureRef = factureRaw ? String(factureRaw).trim() : null;
 
-      // Clé de déduplication : évite les ré-imports (hash des champs identifiants).
-      // Comme pour Sale/Charge, l'import utilise createMany + skipDuplicates.
-      const deduplicationKey = `${date.toISOString().slice(0,10)}|${enseigne}|${productLabel}|${quantity}|${unitPrice ?? 0}`;
-
       toInsert.push({
         date, month: date.getMonth() + 1, year: date.getFullYear(),
         enseigne, productLabel, parfum, format, quantity, unitPrice,
-        factureRef, deduplicationKey,
+        factureRef,
       });
     }
 
     console.log(`[volumes/import] Prepared ${toInsert.length} rows (${skipped} skipped, ${resolvedCount} resolved to canonical)`);
 
-    // Déduplication côté application : charge les deduplicationKey existantes et
-    // filtre les lignes déjà présentes (évite les ré-imports en doublon). Comme
-    // VolumeSale n'a pas de contrainte @unique côté DB, on vérifie ici.
+    // Déduplication côté application : VolumeSale n'a pas de contrainte @unique
+    // (pas de migration DB), on vérifie donc ici les combinaisons existantes
+    // (date+enseigne+label+qty+pu) pour éviter les ré-imports en doublon.
+    const existingRows = await db.volumeSale.findMany({
+      select: { date: true, enseigne: true, productLabel: true, quantity: true, unitPrice: true },
+    });
     const existingKeys = new Set(
-      (await db.volumeSale.findMany({
-        where: { deduplicationKey: { not: null } },
-        select: { deduplicationKey: true },
-      })).map(v => v.deduplicationKey as string)
+      existingRows.map(v => `${v.date.toISOString().slice(0, 10)}|${v.enseigne}|${v.productLabel}|${v.quantity}|${v.unitPrice ?? 0}`)
     );
     const beforeDedup = toInsert.length;
     const seenInBatch = new Set<string>();
     const toInsertDedup = toInsert.filter(v => {
-      const k = v.deduplicationKey as string;
+      const k = `${v.date.toISOString().slice(0, 10)}|${v.enseigne}|${v.productLabel}|${v.quantity}|${v.unitPrice ?? 0}`;
       if (existingKeys.has(k) || seenInBatch.has(k)) return false;
       seenInBatch.add(k);
       return true;

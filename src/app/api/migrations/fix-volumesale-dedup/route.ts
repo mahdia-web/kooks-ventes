@@ -6,18 +6,13 @@ export const maxDuration = 60;
 /**
  * POST /api/migrations/fix-volumesale-dedup
  *
- * Nettoie les doublons de la table VolumeSale et ajoute la deduplicationKey.
+ * Nettoie les doublons de la table VolumeSale. VolumeSale n'ayant pas de
+ * contrainte @unique, les imports successifs ont injecté des lignes en
+ * double (même date+enseigne+label+qty+pu). Cette migration supprime les
+ * doublons en gardant la ligne la plus ancienne de chaque groupe.
  *
- * Étapes :
- *   1. Charge toutes les lignes VolumeSale.
- *   2. Pour chaque groupe (date+enseigne+label+qty+pu), garde la plus ancienne
- *      (createdAt minimal) et supprime les autres (doublons).
- *   3. Calcule la deduplicationKey pour chaque ligne restante.
- *   4. Met à jour les lignes en base (update Many par id).
- *
- * NB : la contrainte @unique sur deduplicationKey sera appliquée au prochain
- * `prisma db push` / déploiement. En attendant, cette route nettoie les données
- * existantes pour que l'application de la contrainte ne échoue pas.
+ * Impact: aligne le CA VolumeSale (utilisé par marge-estimee pour la
+ * répartition parfum×format) sur le CA réel Sale (source officielle).
  */
 export async function POST() {
   console.log('[fix-volumesale-dedup] Starting cleanup');
@@ -28,7 +23,7 @@ export async function POST() {
   });
   console.log(`[fix-volumesale-dedup] ${all.length} lignes chargées`);
 
-  // Groupe par clé de déduplication ; garde la 1ère (plus ancienne) de chaque groupe.
+  // Groupe par clé (date+enseigne+label+qty+pu) ; garde la 1ère (plus ancienne).
   const keep = new Map<string, string>(); // key -> id à garder
   const deleteIds: string[] = [];
 
@@ -52,24 +47,12 @@ export async function POST() {
     deleted += r.count;
   }
 
-  // Calcule la deduplicationKey pour les lignes restantes et met à jour.
-  const remaining = await db.volumeSale.findMany({
-    select: { id: true, date: true, enseigne: true, productLabel: true, quantity: true, unitPrice: true },
-  });
-  let updated = 0;
-  for (const v of remaining) {
-    const deduplicationKey = `${v.date.toISOString().slice(0, 10)}|${v.enseigne}|${v.productLabel}|${v.quantity}|${v.unitPrice ?? 0}`;
-    await db.volumeSale.update({ where: { id: v.id }, data: { deduplicationKey } });
-    updated++;
-  }
-
-  console.log(`[fix-volumesale-dedup] Done: ${deleted} supprimés, ${updated} mis à jour`);
+  console.log(`[fix-volumesale-dedup] Done: ${deleted} supprimés, ${keep.size} restantes`);
 
   return NextResponse.json({
     ok: true,
     initial: all.length,
     doublonsSupprimes: deleted,
-    lignesRestantes: remaining.length,
-    lignesMisesAJour: updated,
+    lignesRestantes: keep.size,
   });
 }
