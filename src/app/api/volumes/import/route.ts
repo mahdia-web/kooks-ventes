@@ -306,22 +306,46 @@ export async function POST(req: NextRequest) {
       // Facture
       const factureRef = factureRaw ? String(factureRaw).trim() : null;
 
+      // Clé de déduplication : évite les ré-imports (hash des champs identifiants).
+      // Comme pour Sale/Charge, l'import utilise createMany + skipDuplicates.
+      const deduplicationKey = `${date.toISOString().slice(0,10)}|${enseigne}|${productLabel}|${quantity}|${unitPrice ?? 0}`;
+
       toInsert.push({
         date, month: date.getMonth() + 1, year: date.getFullYear(),
         enseigne, productLabel, parfum, format, quantity, unitPrice,
-        factureRef,
+        factureRef, deduplicationKey,
       });
     }
 
     console.log(`[volumes/import] Prepared ${toInsert.length} rows (${skipped} skipped, ${resolvedCount} resolved to canonical)`);
 
+    // Déduplication côté application : charge les deduplicationKey existantes et
+    // filtre les lignes déjà présentes (évite les ré-imports en doublon). Comme
+    // VolumeSale n'a pas de contrainte @unique côté DB, on vérifie ici.
+    const existingKeys = new Set(
+      (await db.volumeSale.findMany({
+        where: { deduplicationKey: { not: null } },
+        select: { deduplicationKey: true },
+      })).map(v => v.deduplicationKey as string)
+    );
+    const beforeDedup = toInsert.length;
+    const seenInBatch = new Set<string>();
+    const toInsertDedup = toInsert.filter(v => {
+      const k = v.deduplicationKey as string;
+      if (existingKeys.has(k) || seenInBatch.has(k)) return false;
+      seenInBatch.add(k);
+      return true;
+    });
+    const dedupSkipped = beforeDedup - toInsertDedup.length;
+    console.log(`[volumes/import] Dedup: ${dedupSkipped} doublons filtrés (${toInsertDedup.length} à insérer)`);
+
     // Insertion en lots
     const BATCH_SIZE = 500;
     let inserted = 0;
-    for (let i = 0; i < toInsert.length; i += BATCH_SIZE) {
-      const batch = toInsert.slice(i, i + BATCH_SIZE);
+    for (let i = 0; i < toInsertDedup.length; i += BATCH_SIZE) {
+      const batch = toInsertDedup.slice(i, i + BATCH_SIZE);
       try {
-        const result = await db.volumeSale.createMany({ data: batch, skipDuplicates: true });
+        const result = await db.volumeSale.createMany({ data: batch });
         inserted += result.count;
       } catch (e) {
         console.error(`[volumes/import] Batch ${i} failed, fallback 1-by-1:`, e);
@@ -331,7 +355,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    console.log(`[volumes/import] Done: ${inserted} inserted, ${skipped} skipped`);
+    console.log(`[volumes/import] Done: ${inserted} inserted, ${skipped} skipped, ${dedupSkipped} doublons`);
 
     return NextResponse.json({
       ok: true,
