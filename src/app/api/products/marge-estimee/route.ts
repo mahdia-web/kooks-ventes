@@ -273,13 +273,22 @@ export async function GET(req: NextRequest) {
 
     // 3b. CA HT total de la période (depuis Sale.amountHT — source de vérité du dashboard)
     //     VolumeSale donne un CA partiel (lignes avec parfum+format uniquement) qui ne
-    //     correspond pas au CA officiel. On l'inclut pour aligner la grille tarifaire sur
-    //     le dashboard et les autres "feuilles" (volumes, charges).
+    //     correspond pas au CA officiel (écarts de noms d'enseignes entre les 2 imports,
+    //     doublons éventuels). On l'inclut pour aligner la grille tarifaire sur le
+    //     dashboard et les autres "feuilles" (volumes, charges).
     const caAgg = await db.sale.aggregate({
       where: { date: { gte: start, lte: end } },
       _sum: { amountHT: true },
     });
     const totalCaHTPeriode = caAgg._sum.amountHT ?? 0;
+
+    // Coefficient de recalage : ramène le CA VolumeSale (qui sert à la répartition
+    // parfum×format) à l'échelle du CA officiel Sale. Sans cela, le CA par produit
+    // affiché (caProduct) serait gonflé/diminué par les écarts d'orthographe des
+    // enseignes entre les 2 imports. Le recalage conserve la RÉPARTITION parfum×format
+    // de VolumeSale (les proportions restent justes) tout en alignant le TOTAL sur
+    // le CA officiel. k = CA officiel (Sale) / CA VolumeSale.
+    const recalageCa = totalCAProduits > 0 ? totalCaHTPeriode / totalCAProduits : 1;
 
     // 4. Pour chaque produit: calcul marge/pot
     // Charges allouées au produit = chargesDirectesTTC × (CA produit / total CA produits)
@@ -303,14 +312,17 @@ export async function GET(req: NextRequest) {
       const nbFormats = agg.pots;             // VolumeSale.quantity agrégé (= nb formats vendus)
       const nbColis = formatsPerColis > 0 ? nbFormats / formatsPerColis : nbFormats; // colis logistiques
       const nbPots = nbFormats * potsPerFormat;
-      const caProduct = agg.ca;
+      // CA produit recalé sur le CA officiel Sale (conserve la répartition VolumeSale).
+      const caProduct = agg.ca * recalageCa;
 
       // Prix de vente moyen par FORMAT = moyenne arithmétique des PU HT importés
       // (l'unité d'import est le format : box, lot...).
-      // Fallback : CA / nbFormats si aucun PU renseigné.
+      // Fallback : CA brut (non recalé) / nbFormats si aucun PU renseigné.
+      // NB: on utilise agg.ca (CA VolumeSale brut) et non caProduct (recalé) pour
+      // ne pas fausser le PU moyen par le coefficient de recalage.
       const prixVenteMoyenParFormat = agg.puCount > 0
         ? agg.puSum / agg.puCount
-        : (nbFormats > 0 ? caProduct / nbFormats : 0);
+        : (nbFormats > 0 ? agg.ca / nbFormats : 0);
       // Prix de vente moyen par COLIS logistique = PU format × formats/colis
       const prixVenteMoyenParColis = prixVenteMoyenParFormat * formatsPerColis;
       const prixVenteMoyenParPot = potsPerFormat > 0 ? prixVenteMoyenParFormat / potsPerFormat : 0;
@@ -335,7 +347,10 @@ export async function GET(req: NextRequest) {
       // === Allocation des charges au prorata du CA du produit — 2 scénarios ===
       //   - hors salaire : charges directes (hors salaires/exclus) + indirectes
       //   - avec salaire : + salaires
-      const partCA = totalCAProduits > 0 ? caProduct / totalCAProduits : 0;
+      // NB: caProduct est recalé sur le CA officiel Sale (× recalageCa). Le
+      // dénominateur doit donc être totalCaHTPeriode (= somme des caProduct recalés)
+      // et non totalCAProduits (VolumeSale brut), pour que Σ partCA = 1.
+      const partCA = totalCaHTPeriode > 0 ? caProduct / totalCaHTPeriode : 0;
       const chargesHorsSalairesAllouees = chargesHorsSalairesTTC * partCA;
       const salairesAlloues = salairesAllouablesTTC * partCA;
 
