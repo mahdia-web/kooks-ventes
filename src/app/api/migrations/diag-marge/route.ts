@@ -61,13 +61,22 @@ export async function GET(req: Request) {
     enseigne: x.enseigne, label: x.productLabel, qty: x.quantity, pu: x.unitPrice, facture: x.factureRef,
   }));
 
-  // 7. Doublons VolumeSale potentiels (même enseigne + même label + même qty)
+  // 7. Doublons VolumeSale potentiels (même enseigne + même label + même qty + même pu)
   const dupKey = new Map<string, number>();
   for (const v of volumeSales) {
     const k = `${v.enseigne}|${v.productLabel}|${v.quantity}|${v.unitPrice ?? 0}`;
     dupKey.set(k, (dupKey.get(k) ?? 0) + 1);
   }
   const doublons = Array.from(dupKey.entries()).filter(([, n]) => n > 1).slice(0, 10);
+
+  // 7b. Détail des doublons : pour le 1er groupe, montre les dates exactes
+  //     (pour comprendre pourquoi la migration par date ne les détecte pas).
+  const premierDoublonKey = doublons[0]?.[0];
+  const doublonDetail = premierDoublonKey
+    ? volumeSales
+        .filter(v => `${v.enseigne}|${v.productLabel}|${v.quantity}|${v.unitPrice ?? 0}` === premierDoublonKey)
+        .map(v => ({ id: v.id, date: v.date, enseigne: v.enseigne, label: v.productLabel, qty: v.quantity, pu: v.unitPrice }))
+    : [];
 
   return NextResponse.json({
     ok: true,
@@ -83,5 +92,6 @@ export async function GET(req: Request) {
     ecartsParEnseigne: ecarts,
     volumeSansPU: vsNoPU,
     doublonsPotentiels: doublons.map(([k, n]) => ({ key: k, count: n })),
+    doublonDetail,
   });
 }
