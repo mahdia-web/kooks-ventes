@@ -404,7 +404,16 @@ export async function POST(req: NextRequest) {
       // Filtre la ligne de pied de tableau (TOTAL/Totaux/Somme) AVANT les checks
       // de date/montant : sinon elle est comptée à tort comme "sans date" dans
       // les observations, ce qui effraie l'utilisateur pour rien.
-      if (!enseigneRaw2 || /^(total|totaux|somme|grand total)$/i.test(enseigneRaw2)) {
+      // NB: le format "CA temps réel" génère des sous-totaux "Total ALDOUEST",
+      // "Total SOCIETE COOP..." (avec le nom du client derrière) et met
+      // "N livraison(s)" dans la colonne BL. On filtre donc:
+      //   - enseigne commençant par "total" / "totaux" / "somme" / "grand total"
+      //   - BL contenant "livraison(s)" (sous-total du format temps réel)
+      const blRawStr = toStr(blRaw);
+      const isTotalRow = !enseigneRaw2
+        || /^(total|totaux|somme|grand total)(\s|$)/i.test(enseigneRaw2)
+        || /livraison\(s\)/i.test(blRawStr);
+      if (isTotalRow) {
         continue; // ligne de total = pas une vente, on l'ignore sans la signaler
       }
       // Ligne totalement vide (ni date, ni client, ni montant) = ligne vide de l'Excel
