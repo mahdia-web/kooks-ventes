@@ -285,6 +285,9 @@ export async function POST(req: NextRequest) {
     };
     const allAgents = await db.agent.findMany({ where: { isActive: true } });
     const activeAgents = allAgents.map((a) => ({ name: a.name }));
+    // Set des noms d'agents valides (pour filtrer les valeurs corrompues comme un montant
+    // qui aurait pollué la colonne Commercial ou le champ Enseigne.agent).
+    const activeAgentNames = new Set(allAgents.map((a) => a.name));
     // Récupère les taux par agent (pour KOOK'S = 0% / 0%)
     const agentRateMap = new Map<string, { direct: number; centrale: number }>(
       allAgents.map((a) => [a.name, { direct: a.defaultDirectRate, centrale: a.defaultCentraleRate }])
@@ -420,15 +423,34 @@ export async function POST(req: NextRequest) {
       }
 
       // === Détection de l'agent ===
-      // Priorité : forceAgent > colonne agent du fichier > extraction depuis référence > fallback KOOK'S
-      // (KOOK'S est l'entreprise elle-même — toute vente sans commercial lui est rattachée)
-      let agent = (forceAgent && forceAgent.trim()) || toStr(agentRaw);
+      // Priorité :
+      //   1. forceAgent (passé manuellement à l'import)
+      //   2. colonne "Commercial" du fichier (si renseignée ET valide)
+      //   3. agent de l'enseigne déjà en base (rattachement du client à son commercial)
+      //   4. extraction "via XXX" / nom d'agent dans la référence
+      //   5. fallback KOOK'S (ventes maison sans commercial)
+      // Un agent "valide" = nom d'agent actif en base (exclut les valeurs corrompues
+      // comme un montant qui aurait pollué la colonne Commercial ou la table Enseigne).
+      const isValidAgentName = (a: string): boolean => {
+        if (!a || !a.trim()) return false;
+        // Refuse les valeurs numériques (ex: "575.36", "-138.8") = bug mapping
+        if (/^-?\d/.test(a.trim())) return false;
+        return activeAgentNames.has(a.trim());
+      };
+      const fileAgent = toStr(agentRaw);
+      let agent = (forceAgent && forceAgent.trim()) || '';
+      if (!agent && isValidAgentName(fileAgent)) agent = fileAgent.trim();
+      if (!agent) {
+        const existingAgent = enseigneAgentMap.get(enseigne);
+        if (isValidAgentName(existingAgent)) agent = existingAgent!;
+      }
       if (!agent && mapping.reference) {
         const ref = toStr(row[mapping.reference]);
         // Cherche "via XXX" ou "par XXX" dans la référence
         const m2 = ref.match(/\b(?:via|par)\s+([A-Z][A-Z\s&]{2,30})/);
         if (m2) {
-          agent = m2[1].trim().split(/\s+(?:À|A|ET|DE|POUR)\s+/)[0].trim();
+          const cand = m2[1].trim().split(/\s+(?:À|A|ET|DE|POUR)\s+/)[0].trim();
+          if (isValidAgentName(cand)) agent = cand;
         }
         // Cherche le nom d'un agent actif dans la référence
         if (!agent) {
@@ -542,9 +564,17 @@ export async function POST(req: NextRequest) {
     let enseignesUpdated = 0;
     for (const [name, newData] of newEnseignes.entries()) {
       const existingAgent = enseigneAgentMap.get(name);
-      // Met à jour l'agent si : pas d'agent existant, OU agent existant = fallback,
-      // OU nouvelle vente force un agent explicite différent (forceAgent)
-      if (!existingAgent || existingAgent === fallbackAgent || (forceAgent?.trim() && existingAgent !== newData.agent)) {
+      // Met à jour l'agent uniquement si l'agent calculé pour cette vente est un
+      // vrai nom d'agent valide ET différent de l'agent existant. On n'écrase JAMAIS :
+      //   - un agent existant valide par le fallback KOOK'S (sinon un client rattaché à
+      //     SEBASTIEN GASNIER perdrait son commercial si la colonne Commercial est vide)
+      //   - un agent existant valide par une valeur corrompue (montant, etc.)
+      const newAgentIsValid = activeAgentNames.has(newData.agent);
+      const existingAgentIsValid = existingAgent ? activeAgentNames.has(existingAgent) : false;
+      const shouldUpdateAgent =
+        newAgentIsValid &&
+        (!existingAgent || !existingAgentIsValid || (forceAgent?.trim() && existingAgent !== newData.agent));
+      if (shouldUpdateAgent) {
         try {
           await db.enseigne.update({
             where: { name },
