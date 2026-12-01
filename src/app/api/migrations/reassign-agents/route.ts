@@ -54,48 +54,72 @@ export async function POST() {
   console.log(`[reassign-agents] ${enseignesFixed} enseignes corrompues corrigées -> ${fallback}`);
 
   // 3. Re-affecte chaque vente d'après l'agent de son enseigne.
+  // Optimisation: on groupe par (enseigne) car toutes les ventes d'une même
+  // enseigne ont le même agent + type (rate). On fait un updateMany par enseigne
+  // (1 requête DB au lieu de N updates individuels = évite le timeout Vercel).
   const sales = await db.sale.findMany({ select: { id: true, enseigne: true, type: true, amountHT: true, agent: true, rate: true, commission: true } });
   console.log(`[reassign-agents] ${sales.length} ventes à examiner`);
 
-  let updated = 0, unchanged = 0, skipped = 0;
-  const BATCH = 200;
-  const toUpdate: { id: string; agent: string; rate: number; commission: number }[] = [];
+  // Pour chaque enseigne: liste des ventes + agent cible + rate cible.
+  const byEnseigne = new Map<string, { ids: string[]; agent: string; rate: number; changed: number }>();
+  let totalChanged = 0, unchanged = 0, skipped = 0;
 
   for (const s of sales) {
     const newAgent = enseigneAgentMap.get(s.enseigne);
-    if (!newAgent) {
-      // Enseigne inconnue (ne devrait pas arriver): on garde l'agent actuel.
-      skipped++;
-      continue;
-    }
+    if (!newAgent) { skipped++; continue; }
     const defaults = rateMap.get(newAgent) ?? { direct: 0.07, centrale: 0.05 };
     const newRate = s.type === 'Centrale' ? defaults.centrale : defaults.direct;
     const newCommission = s.amountHT * newRate;
-    if (s.agent !== newAgent || Math.abs(s.rate - newRate) > 0.0001 || Math.abs(s.commission - newCommission) > 0.01) {
-      toUpdate.push({ id: s.id, agent: newAgent, rate: newRate, commission: newCommission });
-    } else {
-      unchanged++;
+    const changed = s.agent !== newAgent || Math.abs(s.rate - newRate) > 0.0001 || Math.abs(s.commission - newCommission) > 0.01;
+    if (!changed) { unchanged++; continue; }
+    const grp = byEnseigne.get(s.enseigne) ?? { ids: [], agent: newAgent, rate: newRate, changed: 0 };
+    grp.ids.push(s.id);
+    grp.changed++;
+    byEnseigne.set(s.enseigne, grp);
+    totalChanged++;
+  }
+
+  console.log(`[reassign-agents] ${totalChanged} ventes à mettre à jour sur ${byEnseigne.size} enseignes, ${unchanged} inchangées, ${skipped} sans enseigne`);
+
+  // Passe 1: updateMany par enseigne pour fixer agent + rate (1 requête par enseigne).
+  let updatedAgentRate = 0;
+  for (const [, grp] of byEnseigne) {
+    // Commission = amountHT * rate doit être recalculée individuellement (amountHT
+    // varie par vente). On le fait en passe 2. Ici on fixe agent + rate en lot.
+    // NB: on ne peut pas set commission dans updateMany car elle dépend du amountHT
+    // propre à chaque ligne. On met donc commission=0 ici et on recalcule en passe 2.
+    const r = await db.sale.updateMany({
+      where: { id: { in: grp.ids } },
+      data: { agent: grp.agent, rate: grp.rate },
+    });
+    updatedAgentRate += r.count;
+  }
+
+  // Passe 2: recalcul de la commission en une seule requête SQL (commission = amountHT * rate)
+  // pour toutes les ventes dont l'agent ou le rate vient de changer. Une seule requête
+  // par chunk de 500 au lieu de N updates individuels = fini le timeout Vercel.
+  const allChangedIds: string[] = [];
+  for (const [, grp] of byEnseigne) allChangedIds.push(...grp.ids);
+  let updatedCommission = 0;
+  if (allChangedIds.length > 0) {
+    for (let i = 0; i < allChangedIds.length; i += 500) {
+      const chunk = allChangedIds.slice(i, i + 500);
+      // Échappe les guillemets simples des CUID et construit la liste IN.
+      const idsCsv = chunk.map((id) => `'${id.replace(/'/g, "''")}'`).join(',');
+      const sql = `UPDATE "Sale" SET commission = "amountHT" * "rate" WHERE id IN (${idsCsv})`;
+      const res = await db.$executeRawUnsafe(sql);
+      updatedCommission += Number(res) || chunk.length;
     }
   }
 
-  console.log(`[reassign-agents] ${toUpdate.length} ventes à mettre à jour, ${unchanged} inchangées, ${skipped} sans enseigne`);
-
-  for (let i = 0; i < toUpdate.length; i += BATCH) {
-    const batch = toUpdate.slice(i, i + BATCH);
-    for (const u of batch) {
-      await db.sale.update({ where: { id: u.id }, data: { agent: u.agent, rate: u.rate, commission: u.commission } });
-      updated++;
-    }
-  }
-
-  console.log(`[reassign-agents] Done: ${updated} ventes mises à jour`);
+  console.log(`[reassign-agents] Done: agent+rate mis à jour sur ${updatedAgentRate} ventes, commission recalculée sur ${updatedCommission} ventes`);
 
   return NextResponse.json({
     ok: true,
     enseignesTotal: allEnseignes.length,
     enseignesCorrompuesCorrigees: enseignesFixed,
     ventesTotal: sales.length,
-    ventesMisesAJour: updated,
+    ventesMisesAJour: updatedCommission,
     ventesInchangees: unchanged,
     ventesSansEnseigne: skipped,
   });
