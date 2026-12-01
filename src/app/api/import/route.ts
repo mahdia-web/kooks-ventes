@@ -120,12 +120,25 @@ export async function POST(req: NextRequest) {
     // Auto-détection des colonnes (avec unicité)
     const usedCols = new Set<string>();
     const findCol = (patterns: string[]): string | null => {
+      // Passe 1 : égalité exacte (prioritaire pour éviter les faux positifs,
+      // ex: "Commercial" ne doit pas matcher "Marge commerciale").
       for (const p of patterns) {
         const pl = normalize(p);
         const found = headers.find((h) => {
           if (usedCols.has(h)) return false;
-          const hl = normalize(h);
-          return hl === pl || hl.includes(pl);
+          return normalize(h) === pl;
+        });
+        if (found) {
+          usedCols.add(found);
+          return found;
+        }
+      }
+      // Passe 2 : inclusion (plus permissive)
+      for (const p of patterns) {
+        const pl = normalize(p);
+        const found = headers.find((h) => {
+          if (usedCols.has(h)) return false;
+          return normalize(h).includes(pl);
         });
         if (found) {
           usedCols.add(found);
@@ -135,7 +148,9 @@ export async function POST(req: NextRequest) {
       return null;
     };
 
-    // Ordre important : du plus spécifique au moins spécifique pour éviter les conflits
+    // Ordre important : du plus spécifique au moins spécifique pour éviter les conflits.
+    // NB: "Marge commerciale" contient "commercial" → l'égalité exacte (passe 1) fait
+    // que "Commercial" ne matcherait QUE la colonne "Commercial", pas "Marge commerciale".
     const auto = {
       taux: findCol(['% MARGE COMMERCIALE','MARGE COMMERCIALE','TAUX']),
       commission: findCol(['MONTANT COMMISSION','COMMISSION']),
@@ -350,16 +365,25 @@ export async function POST(req: NextRequest) {
         }
       }
 
+      const enseigneRaw2 = toStr(enseigneRaw);
+      // Filtre la ligne de pied de tableau (TOTAL/Totaux/Somme) AVANT les checks
+      // de date/montant : sinon elle est comptée à tort comme "sans date" dans
+      // les observations, ce qui effraie l'utilisateur pour rien.
+      if (!enseigneRaw2 || /^(total|totaux|somme|grand total)$/i.test(enseigneRaw2)) {
+        continue; // ligne de total = pas une vente, on l'ignore sans la signaler
+      }
+      // Ligne totalement vide (ni date, ni client, ni montant) = ligne vide de l'Excel
+      const isEmptyRow = !toStr(dateRaw) && !enseigneRaw2
+        && !toStr(htRaw) && !toStr(ttcRaw) && !toStr(blRaw);
+      if (isEmptyRow) {
+        continue; // ligne vide = pas une vente, on l'ignore sans la signaler
+      }
+
       if (!date || isNaN(date.getTime()) || date.getFullYear() < 2020) {
         skippedNoDate++;
         continue;
       }
 
-      const enseigneRaw2 = toStr(enseigneRaw);
-      if (!enseigneRaw2 || /^(total|totaux|somme)$/i.test(enseigneRaw2)) {
-        skippedInvalid++;
-        continue;
-      }
       // === Résolution intelligente du nom canonique ===
       // Si le nom entrant correspond à un client déjà en base (par normalisation ou similarité),
       // on utilise le nom canonique existant — éviter la création de doublons à l'import.
@@ -369,7 +393,11 @@ export async function POST(req: NextRequest) {
       const amountTTC = toNum(ttcRaw);
       // Si HT absent mais TTC présent : estimer HT = TTC / 1.056 (TVA 5.6% alimentaire)
       const finalHT = amountHT || (amountTTC ? amountTTC / 1.056 : 0);
-      if (finalHT === 0) {
+      // Une vente avec un montant HT de 0 est une donnée RÉELLE (avoir compensé,
+      // échange, gratuit) : on l'importe (montant 0) au lieu de la signaler comme
+      // "sans montant". On ne signale QUE les lignes où ni HT ni TTC ne sont
+      // renseignés (cellules vides) = vraie donnée manquante.
+      if (finalHT === 0 && !htRaw && !ttcRaw) {
         skippedNoAmount++;
         continue;
       }
@@ -435,11 +463,15 @@ export async function POST(req: NextRequest) {
       // BL optionnel
       const blNumber = blRaw ? toStr(blRaw) : null;
 
-      // deduplicationKey : BL+agent si BL présent, sinon hash incluant l'agent
-      // (l'agent est inclus pour éviter les faux doublons entre CAP FRAIS et BROCARD)
+      // deduplicationKey : BL seul si présent (un numéro de BL est unique par définition,
+      // quelle que soit la valeur de l'agent — l'agent peut être mal détecté ou varier
+      // entre deux imports du même fichier). Sans BL, on inclut date+enseigne+type+HT.
+      // NB: on n'inclut PLUS l'agent dans la clé pour éviter qu'un même BL soit importé
+      // en double si l'agent est détecté différemment (ex: mapping agent='Marge
+      // commerciale' qui mettait le montant HT comme agent).
       const deduplicationKey = blNumber
-        ? `${blNumber}|${agent}`
-        : `${date.toISOString().split('T')[0]}|${enseigne}|${type}|${finalHT.toFixed(2)}|${agent}`;
+        ? blNumber
+        : `${date.toISOString().split('T')[0]}|${enseigne}|${type}|${finalHT.toFixed(2)}`;
 
       // Vérifie doublons
       if (!replaceDuplicates && existingKeys.has(deduplicationKey)) {
