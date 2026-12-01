@@ -76,12 +76,14 @@ interface TRSale {
 
 export async function POST(req: Request) {
   console.log('[replace-november-ca] Starting');
-
+  try {
   let trSales: TRSale[] = [];
+  let source = 'unknown';
   const contentType = req.headers.get('content-type') || '';
 
   if (contentType.includes('application/json')) {
     // Mode: ventes envoyées en JSON dans le body
+    source = 'json-body';
     const body = await req.json().catch(() => ({}));
     const raw = Array.isArray(body) ? body : body.sales;
     if (!Array.isArray(raw) || raw.length === 0) {
@@ -102,6 +104,7 @@ export async function POST(req: Request) {
   } else {
     // Mode: fichier local (dev seulement)
     const FILE = 'upload/ca-temps-reel-2026-11-01_2026-11-30 (1).xlsx';
+    source = FILE;
     if (!fs.existsSync(FILE)) {
       return NextResponse.json({
         ok: false,
@@ -244,7 +247,7 @@ export async function POST(req: Request) {
 
   return NextResponse.json({
     ok: true,
-    fichier: FILE,
+    source,
     ventesTempsReel: trSales.length,
     ventesSupprimees: deleted.count,
     ventesInserees: inserted,
@@ -254,6 +257,12 @@ export async function POST(req: Request) {
     commissionTotale: toInsert.reduce((s, x) => s + x.commission, 0),
     repartitionParCommercial: byAgent,
   });
+  } catch (e: unknown) {
+    const msg = e instanceof Error ? e.message : String(e);
+    const stack = e instanceof Error ? e.stack : '';
+    console.error('[replace-november-ca] ERREUR:', msg, stack);
+    return NextResponse.json({ ok: false, error: msg, stack: stack?.split('\n').slice(0, 5).join('\n') }, { status: 500 });
+  }
 }
 
 /**
