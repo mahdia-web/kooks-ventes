@@ -51,9 +51,13 @@ function normalize(s: string): string {
 }
 
 const CENTRALE_KEYWORDS = [
-  'otera', 'scapest', 'scachap', 'scaouest', 'aldouest',
+  'otera', 'o tera', 'scapest', 'scachap', 'scaouest', 'aldouest',
   'centra approvi', 'cooperative approvisionnement', 'societe cooperative dapprovi',
+  // Variantes après normalisation (l'apostrophe D' devient 'd ' avec espace):
+  'cooperative d approvisionnement', 'societe cooperative d approvi',
   'scadif', 'scapnor', 'socara', 'lecasud',
+  // Coopératives d'approvisionnement génériques (centrales d'achat)
+  'cooperative u', 'scapnord', 'scapest', 'scara',
 ];
 
 function isCentraleName(name: string): boolean {
@@ -171,9 +175,16 @@ export async function POST(req: Request) {
     // Agent: colonne Commercial si valide, sinon fallback KOOK'S
     let agent = (s.commercial && validAgentNames.has(s.commercial)) ? s.commercial : fallback;
 
-    // Type: enseigne en base > isCentrale(name) > 'Direct'
-    let type = enseigneTypeMap.get(s.client) || '';
-    if (!type) type = isCentraleName(s.client) ? 'Centrale' : 'Direct';
+    // Type: la règle isCentrale (mots-clés) PRIME sur le type en base, car certaines
+    // enseignes coopératives étaient mal typées 'Direct' en base (ex: SOCIETE COOPERATIVE
+    // D'APPROVISIONNEMENT PARIS-EST (CHALONS/TREMERY) -> doivent être Centrale 5%, pas Direct 7%).
+    // Si le nom ne matche aucun mot-clé Centrale, on prend le type en base, sinon Direct.
+    let type: string;
+    if (isCentraleName(s.client)) {
+      type = 'Centrale';
+    } else {
+      type = enseigneTypeMap.get(s.client) || 'Direct';
+    }
 
     // Rate + commission selon agent + type
     const defaults = rateMap.get(agent) ?? { direct: 0.07, centrale: 0.05 };
