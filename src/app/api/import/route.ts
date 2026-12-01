@@ -18,6 +18,8 @@ export async function POST(req: NextRequest) {
     const detectOnly = formData.get('detectOnly') === 'true';
     const forceType = (formData.get('forceType') as string | null) ?? 'auto';
     const forceAgent = (formData.get('forceAgent') as string | null) ?? '';
+    const forceMonth = (formData.get('forceMonth') as string | null) ?? '';
+    const forceYear = (formData.get('forceYear') as string | null) ?? '';
     const replaceDuplicates = formData.get('replaceDuplicates') === 'true';
 
     if (!file || !(file instanceof File)) {
@@ -27,7 +29,28 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    console.log(`Fichier reçu : ${file.name} (${file.size} octets) detectOnly=${detectOnly} forceType=${forceType} forceAgent=${forceAgent} replaceDuplicates=${replaceDuplicates}`);
+    // === Détection du format "CA temps réel" (sans colonne DATE) ===
+    // Les exports temps réel (ex: ca-temps-reel-2026-11-01_2026-11-30.xlsx) n'ont
+    // pas de colonne date : la période est encodée dans le nom du fichier, sous la
+    // forme YYYY-MM-DD_YYYY-MM-DD. On l'extrait pour servir de date par défaut à
+    // toutes les lignes (le 15 du mois, milieu de période).
+    const fileName = file.name;
+    const periodMatch = fileName.match(/(\d{4})-(\d{2})-\d{2}[_-]\d{4}-(\d{2})-\d{2}/);
+    let inferredYear = 0;
+    let inferredMonth = 0;
+    if (periodMatch) {
+      inferredYear = parseInt(periodMatch[1], 10);
+      inferredMonth = parseInt(periodMatch[2], 10);
+      // Vérifie la cohérence : début et fin de période doivent être le même mois
+      if (parseInt(periodMatch[3], 10) !== inferredMonth) {
+        // Période à cheval sur 2 mois : on prend le mois de début
+      }
+    }
+    const overrideYear = forceYear ? parseInt(forceYear, 10) : inferredYear;
+    const overrideMonth = forceMonth ? parseInt(forceMonth, 10) : inferredMonth;
+    const hasDateOverride = overrideYear > 0 && overrideMonth > 0;
+
+    console.log(`Fichier reçu : ${file.name} (${file.size} octets) detectOnly=${detectOnly} forceType=${forceType} forceAgent=${forceAgent} replaceDuplicates=${replaceDuplicates} dateOverride=${hasDateOverride ? `${overrideYear}-${overrideMonth}` : 'aucun'}`);
 
     let buffer: ArrayBuffer;
     try {
@@ -198,9 +221,12 @@ export async function POST(req: NextRequest) {
     }
 
     // Validation
-    if (!mapping.date) {
+    // La colonne DATE est obligatoire SAUF pour le format "CA temps réel" où la
+    // période est encodée dans le nom du fichier (ex: ca-temps-reel-2026-11-01_...).
+    // Dans ce cas, hasDateOverride=true et on utilise le 15 du mois comme date.
+    if (!mapping.date && !hasDateOverride) {
       return NextResponse.json(
-        { ok: false, error: `Colonne "DATE" introuvable. Colonnes détectées : ${headers.join(', ')}`, detectedColumns: headers, mapping },
+        { ok: false, error: `Colonne "DATE" introuvable. Colonnes détectées : ${headers.join(', ')}. Astuce : pour un fichier sans date (format CA temps réel), nommez-le ca-temps-reel-AAAA-MM-01_AAAA-MM-30.xlsx ou passez forceMonth/forceYear.`, detectedColumns: headers, mapping },
         { status: 400 }
       );
     }
@@ -346,6 +372,8 @@ export async function POST(req: NextRequest) {
       };
 
       // Parsing date : gère Date, nombre (Excel serial), string (DD/MM/YYYY ou ISO)
+      // Pour le format "CA temps réel" sans colonne date, on utilise le 15 du mois
+      // déduit du nom du fichier (overrideYear/overrideMonth) comme date par défaut.
       let date: Date | null = null;
       if (dateRaw instanceof Date) {
         date = dateRaw;
@@ -366,6 +394,10 @@ export async function POST(req: NextRequest) {
           const p = new Date(t);
           if (!isNaN(p.getTime())) date = p;
         }
+      }
+      // Fallback : pas de date dans la ligne -> date par défaut du mois (format CA temps réel)
+      if ((!date || isNaN(date.getTime())) && hasDateOverride) {
+        date = new Date(overrideYear, overrideMonth - 1, 15);
       }
 
       const enseigneRaw2 = toStr(enseigneRaw);
@@ -406,20 +438,29 @@ export async function POST(req: NextRequest) {
       }
 
       // === Détection du type Centrale/Direct ===
-      // Priorité : forceType > type en base (enseigne) > type dans le fichier > auto-détection par nom
+      // La règle isCentrale (mots-clés) PRIME sur le type en base, car certaines
+      // enseignes coopératives étaient mal typées 'Direct' en base (ex: SOCIETE
+      // COOPERATIVE D'APPROVISIONNEMENT PARIS-EST -> Centrale 5%, pas Direct 7%).
+      // NB: normalize() supprime les apostrophes (D'APPRO -> dappro), d'où les
+      // mots-clés sans apostrophe. "otera" matche aussi bien "otera" que "otera bethune".
       const ne = normalize(enseigne);
       const isCentrale = [
-        'otera','scapest','scachap','scaouest','aldouest',
-        'centra approvi','cooperative approvisionnement','societe cooperative dapprovi'
+        'otera', 'scapest', 'scachap', 'scaouest', 'aldouest',
+        'centra approvi', 'cooperative approvisionnement', 'cooperative dapprovi',
+        'societe cooperative dapprovi',
+        'scadif', 'scapnor', 'socara', 'lecasud', 'cooperative u',
       ].some((p) => ne.includes(p));
 
       let type = '';
       if (forceType && forceType !== 'auto') {
         type = forceType;
+      } else if (isCentrale) {
+        // La règle métier prime : un nom de coopérative/centrale d'achat -> Centrale.
+        type = 'Centrale';
       } else if (enseigneTypeMap.has(enseigne)) {
         type = enseigneTypeMap.get(enseigne)!;
       } else {
-        type = toStr(typeRaw) || (isCentrale ? 'Centrale' : 'Direct');
+        type = toStr(typeRaw) || 'Direct';
       }
 
       // === Détection de l'agent ===
