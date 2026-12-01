@@ -8,8 +8,19 @@ export const maxDuration = 60;
 /**
  * POST /api/migrations/replace-november-ca
  *
- * Remplace le CA de novembre 2026 par les données temps réel du fichier
- * ca-temps-reel-2026-11-01_2026-11-30.xlsx fourni par l'utilisateur.
+ * Remplace le CA de novembre 2026 par les données temps réel.
+ *
+ * Le fichier source (ca-temps-reel-2026-11-01_2026-11-30.xlsx) n'est accessible
+ * qu'en local (dossier upload/). On parse donc le fichier côté agent (script
+ * inspect-ca-temps-reel.py déjà exécuté) et on envoie les ventes en JSON dans
+ * le body de la requête. Le format attendu:
+ *
+ *   { "sales": [
+ *       { "code": "CLT...", "client": "ALDOUEST", "famille": "GMS",
+ *         "commercial": "CAP FRAIS", "ref": "26000611",
+ *         "ht": 430.81, "ttc": 454.5, "refcli": "...", "facture": "..." },
+ *       ...
+ *   ] }
  *
  * Pourquoi: le fichier temps réel contient la colonne "Commercial" renseignée
  * pour TOUS les clients (pas seulement 15), ce qui donne l'affectation
@@ -18,18 +29,14 @@ export const maxDuration = 60;
  *
  * Stratégie anti-double-commission (atomique):
  *   1. Supprime TOUTES les ventes novembre 2026 existantes (year=2026, month=11)
- *   2. Réinsère les 242 ventes du fichier temps réel avec:
+ *   2. Réinsère les ventes avec:
  *      - commercial depuis la colonne "Commercial" (vide -> KOOK'S)
  *      - type Direct/Centrale via règle isCentrale (mots-clés) ou type enseigne en base
  *      - rate = default de l'agent (7% Direct, 5% Centrale, 0% KOOK'S)
  *      - commission = amountHT * rate
  *   3. Met à jour les enseignes avec le bon commercial (héritage du fichier)
  *
- * Atomicité: deleteMany + createMany en lot. Si une vente échoue, on continue
- * (la transaction globale n'est pas critique — le delete + reinsert est
- * idempotente car deduplicationKey = BL number).
- *
- * Idempotente: re-exécutable (deleteMany puis createMany avec upsert par BL).
+ * Idempotente: re-exécutable (deleteMany puis createMany avec skipDuplicates).
  */
 
 function normalize(s: string): string {
@@ -62,19 +69,68 @@ function toNum(v: unknown): number {
   return isNaN(n) ? 0 : n;
 }
 
-export async function POST() {
+interface TRSale {
+  code: string; client: string; famille: string; commercial: string;
+  ref: string; ht: number; ttc: number; refcli: string; facture: string;
+}
+
+export async function POST(req: Request) {
   console.log('[replace-november-ca] Starting');
 
-  const FILE = 'upload/ca-temps-reel-2026-11-01_2026-11-30 (1).xlsx';
-  if (!fs.existsSync(FILE)) {
-    return NextResponse.json({ ok: false, error: `Fichier introuvable: ${FILE}` }, { status: 400 });
-  }
+  let trSales: TRSale[] = [];
+  const contentType = req.headers.get('content-type') || '';
 
-  // 1. Lit le fichier temps réel
-  const buf = fs.readFileSync(FILE);
-  const wb = XLSX.read(buf, { type: 'buffer' });
-  const sheet = wb.Sheets[wb.SheetNames[0]];
-  const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { raw: false, defval: null });
+  if (contentType.includes('application/json')) {
+    // Mode: ventes envoyées en JSON dans le body
+    const body = await req.json().catch(() => ({}));
+    const raw = Array.isArray(body) ? body : body.sales;
+    if (!Array.isArray(raw) || raw.length === 0) {
+      return NextResponse.json({ ok: false, error: 'Body JSON attendu: { sales: [...] }' }, { status: 400 });
+    }
+    trSales = raw.map((r: Record<string, unknown>) => ({
+      code: String(r.code ?? '').trim(),
+      client: String(r.client ?? '').trim(),
+      famille: String(r.famille ?? '').trim(),
+      commercial: String(r.commercial ?? '').trim(),
+      ref: String(r.ref ?? '').trim(),
+      ht: toNum(r.ht),
+      ttc: toNum(r.ttc) || toNum(r.ht),
+      refcli: String(r.refcli ?? '').trim(),
+      facture: String(r.facture ?? '').trim(),
+    })).filter((s: TRSale) => s.code && s.client && !(s.ht === 0 && s.ttc === 0));
+    console.log(`[replace-november-ca] ${trSales.length} ventes reçues en JSON`);
+  } else {
+    // Mode: fichier local (dev seulement)
+    const FILE = 'upload/ca-temps-reel-2026-11-01_2026-11-30 (1).xlsx';
+    if (!fs.existsSync(FILE)) {
+      return NextResponse.json({
+        ok: false,
+        error: `Fichier introuvable: ${FILE}. En production, envoyez les ventes en JSON: POST avec Content-Type: application/json, body { sales: [...] }.`,
+      }, { status: 400 });
+    }
+    const buf = fs.readFileSync(FILE);
+    const wb = XLSX.read(buf, { type: 'buffer' });
+    const sheet = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { raw: false, defval: null });
+    for (const r of rows) {
+      const code = r['Code client'] ? String(r['Code client']).trim() : '';
+      const client = r['Client'] ? String(r['Client']).trim() : '';
+      if (!code || !client || client.toLowerCase().startsWith('total')) continue;
+      const ht = toNum(r['Montant HT']);
+      const ttc = toNum(r['Montant TTC']);
+      if (ht === 0 && ttc === 0) continue;
+      trSales.push({
+        code, client,
+        famille: r['Famille client'] ? String(r['Famille client']).trim() : '',
+        commercial: r['Commercial'] ? String(r['Commercial']).trim() : '',
+        ref: r['Référence'] ? String(r['Référence']).trim() : '',
+        ht, ttc: ttc || ht,
+        refcli: r['Réf. client'] ? String(r['Réf. client']).trim() : '',
+        facture: r['Réf. facture'] ? String(r['Réf. facture']).trim() : '',
+      });
+    }
+  }
+  console.log(`[replace-november-ca] ${trSales.length} ventes temps réel parsées, CA HT=${trSales.reduce((s, x) => s + x.ht, 0).toFixed(2)}`);
 
   // 2. Charge agents + taux
   const agents = await db.agent.findMany({ where: { isActive: true } });
@@ -89,38 +145,11 @@ export async function POST() {
   const enseigneTypeMap = new Map(existingEnseignes.map((e) => [e.name, e.type]));
   console.log(`[replace-november-ca] ${existingEnseignes.length} enseignes en base`);
 
-  // 4. Parse les ventes temps réel (skip sous-totaux "Total XXX")
-  interface TRSale {
-    code: string; client: string; famille: string; commercial: string;
-    ref: string; ht: number; ttc: number; refcli: string; facture: string;
-  }
-  const trSales: TRSale[] = [];
-  for (const r of rows) {
-    const code = r['Code client'] ? String(r['Code client']).trim() : '';
-    const client = r['Client'] ? String(r['Client']).trim() : '';
-    if (!code || !client || client.toLowerCase().startsWith('total')) continue;
-    const ht = toNum(r['Montant HT']);
-    const ttc = toNum(r['Montant TTC']);
-    if (ht === 0 && ttc === 0) continue;
-    trSales.push({
-      code,
-      client,
-      famille: r['Famille client'] ? String(r['Famille client']).trim() : '',
-      commercial: r['Commercial'] ? String(r['Commercial']).trim() : '',
-      ref: r['Référence'] ? String(r['Référence']).trim() : '',
-      ht,
-      ttc: ttc || ht,
-      refcli: r['Réf. client'] ? String(r['Réf. client']).trim() : '',
-      facture: r['Réf. facture'] ? String(r['Réf. facture']).trim() : '',
-    });
-  }
-  console.log(`[replace-november-ca] ${trSales.length} ventes temps réel parsées, CA HT=${trSales.reduce((s, x) => s + x.ht, 0).toFixed(2)}`);
-
-  // 5. Supprime TOUTES les ventes novembre 2026 existantes (évite double commission)
+  // 4. Supprime TOUTES les ventes novembre 2026 existantes (évite double commission)
   const deleted = await db.sale.deleteMany({ where: { year: 2026, month: 11 } });
   console.log(`[replace-november-ca] ${deleted.count} ventes novembre 2026 supprimées`);
 
-  // 6. Prépare les inserts
+  // 5. Prépare les inserts
   const YEAR = 2026, MONTH = 11;
   const toInsert: Array<{
     deduplicationKey: string; blNumber: string | null; date: Date; enseigne: string;
