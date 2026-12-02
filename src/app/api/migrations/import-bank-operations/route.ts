@@ -115,8 +115,13 @@ function reclassify(libelle: string): {
 
   // === Charges sociales ===
   if (/URSSAF|AG2R|REUNICA|CEP TRESO SANTE|PREVOYANCE|MUTUELLE|POLE EMPLOI|PÔLE EMPLOI|RETRAITE|ARCCO|AGIRC|CNSS|GIE AG2R/.test(l)) {
-    const m = libelle.match(/PRLV SEPA ([^ ]+(?: [^ ]+)?(?: [^ ]+)?) ECH/);
-    const org = m ? m[1].trim() : 'Organisme social';
+    // Capture le nom de l'organisme entre "PRLV SEPA" et "ECH/"
+    const m = libelle.match(/PRLV SEPA (.+?) ECH/);
+    let org = m ? m[1].trim() : 'Organisme social';
+    // Simplifie les noms longs: "URSSAF D ILE DE FRANCE" -> "URSSAF", "GIE AG2R REUNICA" -> "AG2R REUNICA"
+    if (/URSSAF/.test(org)) org = 'URSSAF';
+    else if (/GIE AG2R|AG2R/.test(org)) org = 'AG2R REUNICA';
+    else if (/CEP TRESO|CEP/.test(org)) org = 'CEP PRÉVOYANCE';
     return {
       category: 'Salaires & charges sociales',
       vendor: org,
