@@ -687,17 +687,6 @@
       "client": "COOPERATIVE U ENSEIGNE ( IFS )",
       "famille": "GMS",
       "commercial": "",
-      "ref": "26000880",
-      "ht": -1046.86,
-      "ttc": -1104.44,
-      "refcli": "19369203",
-      "facture": "FV-00792"
-    },
-    {
-      "code": "CLT00000445",
-      "client": "COOPERATIVE U ENSEIGNE ( IFS )",
-      "famille": "GMS",
-      "commercial": "",
       "ref": "26000691",
       "ht": 684.98,
       "ttc": 722.65,
@@ -2726,5 +2715,5 @@
     "SOCIETE COOPERATIVE D'APPROVISIONNEMENT PARIS-EST (TREMERY)": "BROCARD",
     "SOCIETE COOPERATIVE D'APPROVISIONNEMENT RHONE ALPE SOCARA": ""
   },
-  "total_ht": 136784.70000000004
+  "total_ht": 137831.56000000006
 }
