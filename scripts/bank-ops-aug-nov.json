@@ -1,0 +1,3116 @@
+{
+ "operations": [
+  {
+   "date": "30/11/2026",
+   "day": 30,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 261126 CIRAGAN         DRANCY          CARTE   4974XXXXXXXX9665",
+   "debit": 79.0
+  },
+  {
+   "date": "30/11/2026",
+   "day": 30,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 271126 LAPOSTE L920040 ASNIERES PAL    CARTE   4974XXXXXXXX9665",
+   "debit": 18.67
+  },
+  {
+   "date": "30/11/2026",
+   "day": 30,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281126 COSTCO          VILLEBON SUR    CARTE   4974XXXXXXXX5607",
+   "debit": 6.98
+  },
+  {
+   "date": "30/11/2026",
+   "day": 30,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281126 COSTCO          VILLEBON SUR    CARTE   4974XXXXXXXX9665",
+   "debit": 469.99
+  },
+  {
+   "date": "30/11/2026",
+   "day": 30,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281126 FACEBK *EQJMSFJ CARTE   4974XXXXXXXX9665                IRL       24,69EUR",
+   "debit": 24.69
+  },
+  {
+   "date": "30/11/2026",
+   "day": 30,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA CHRONOFRESH ECH/301126 ID EMETTEUR/FR29ZZZ611849 MDT/00A33707450 REF/S03839331/2026-11-30 LIB/CONTRAT 33707450NO 25353782-25353783-50081533",
+   "debit": 986.54
+  },
+  {
+   "date": "30/11/2026",
+   "day": 30,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA EDF ECH/301126 ID EMETTEUR/FR47EDF001007 MDT/MA970001710298 REF/Z005613109011 99285 2   FELIX   992 LIB/K FACTORY                REF EDF:5613109011 RUM:MA970001710298 E 2026-11-30",
+   "debit": 191.46
+  },
+  {
+   "date": "30/11/2026",
+   "day": 30,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA STEF INTERNATIONAL ECH/301126 ID EMETTEUR/FR84ZZZ81654D MDT/++0E0393C1780020240813113836 REF/4000004651 LIB/INV/E3626FC031626 31.10.2026",
+   "debit": 173.63
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61829309",
+   "debit": 924.71
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 251126 UBER *EATS HELP CARTE   4974XXXXXXXX5607                NLD       46,77EUR",
+   "debit": 46.77
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 261126 COSTCO FRANCE   CARTE   4974XXXXXXXX9665                FRA       36,00EUR",
+   "debit": 36.0
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - MANDAT - ARNOULD - NOV 26 /BEN CAMILLE ARNOULD /REFDO - /REF K FACT - MANDAT - ARNOULD - NOV 26",
+   "debit": 262.26
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - MANDAT - PACAU - NOV 26 /BEN ANTHONY PACAU /REFDO - /REF K FACT - MANDAT - PACAU - NOV 26",
+   "debit": 241.6
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE NOV 26 /BEN GILLIANE COROLLER /REFDO - /REF K FACT - SALAIRE NOV 26",
+   "debit": 2020.72
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE NOV 26 /BEN LEA SMITH /REFDO - /REF K FACT - SALAIRE NOV 26",
+   "debit": 799.06
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE NOV 26 /BEN M LOPES BASTIEN /REFDO - /REF K FACT - SALAIRE NOV 26",
+   "debit": 1291.49
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE NOV 26 /BEN M LUDOVIC ARNOULD /REFDO - /REF K FACT - SALAIRE NOV 26",
+   "debit": 1354.22
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE NOV 26 /BEN MAHDIA FOUSSENI /REFDO - /REF K FACT - SALAIRE NOV 26",
+   "debit": 2122.54
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE NOV 26 /BEN MEHDI HADI AISSA /REFDO - /REF K FACT - SALAIRE NOV 26",
+   "debit": 1743.18
+  },
+  {
+   "date": "27/11/2026",
+   "day": 27,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE NOV 26 /BEN MME BOUCHER-BRUNET LILY /REFDO - /REF K FACT - SALAIRE NOV 26",
+   "debit": 1257.12
+  },
+  {
+   "date": "26/11/2026",
+   "day": 26,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 251126 FACEBK *ZYEJLHW CARTE   4974XXXXXXXX9665                IRL       73,68EUR",
+   "debit": 73.68
+  },
+  {
+   "date": "26/11/2026",
+   "day": 26,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 251126 GANDI           PARIS           CARTE   4974XXXXXXXX9665",
+   "debit": 71.86
+  },
+  {
+   "date": "25/11/2026",
+   "day": 25,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 241126 SAPN            ISSY LES MOUL   CARTE   4974XXXXXXXX9665",
+   "debit": 6.6
+  },
+  {
+   "date": "25/11/2026",
+   "day": 25,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA GIE AG2R REUNICA ECH/251126 ID EMETTEUR/FR78ZZZ429674 MDT/SCA700GCEE003995536X REF/A70016143047 LIB/RETRAITE - GIE AG2R REUNICA - 202610M - SIRET 88359640500026 - A70016143047",
+   "debit": 980.11
+  },
+  {
+   "date": "25/11/2026",
+   "day": 25,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA GOCARDLESS ECH/251126 ID EMETTEUR/FR9300085966A MDT/BIUX-KPPTGGTQJ9KEF REF/D-006V4RTX06G2 LIB/REF-341A80E2279C4E3D2D",
+   "debit": 1500.0
+  },
+  {
+   "date": "25/11/2026",
+   "day": 25,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA ORANGE SA ECH/251126 ID EMETTEUR/FR18ZZZ002305 MDT/M0059690612 REF/1B753P353 B753P3536I379E LIB/VOTRE ABONNEMENT FIBRE (FACTURE: XXXXX3536I3) - P",
+   "debit": 162.72
+  },
+  {
+   "date": "25/11/2026",
+   "day": 25,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA TOTALENERGIES MARKETING FRANCE ECH/251126 ID EMETTEUR/FR46ZZZ002674 MDT/FR0100CORCCA26000028313 REF/I0000096844288-010032092050162026 LIB//INV/F6Z83895/0087585935 //20261118-SAGR4",
+   "debit": 273.82
+  },
+  {
+   "date": "24/11/2026",
+   "day": 24,
+   "month": 11,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61768781",
+   "debit": 4527.93
+  },
+  {
+   "date": "24/11/2026",
+   "day": 24,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 221126 UBER *EATS HELP CARTE   4974XXXXXXXX5607                NLD       52,08EUR",
+   "debit": 52.08
+  },
+  {
+   "date": "24/11/2026",
+   "day": 24,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 231126 KEDY PACK       BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 199.2
+  },
+  {
+   "date": "24/11/2026",
+   "day": 24,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA B2B DGFIP IMPOT 0930460 ECH/241126 ID EMETTEUR/FR46ZZZ005002 MDT/NN883596405DGFIP2020001905KE78UUYN REF/320930460VXA7JCHTK8X7GAF9LC2W1O925 LIB/TLR SEPA DGFIP IMPOT-PAS-DSN-16112026-102026-88359640500026",
+   "debit": 211.0
+  },
+  {
+   "date": "23/11/2026",
+   "day": 23,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 191126 SANEF           SENLIS          CARTE   4974XXXXXXXX5607",
+   "debit": 2.4
+  },
+  {
+   "date": "23/11/2026",
+   "day": 23,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 191126 SANEF           SENLIS          CARTE   4974XXXXXXXX5607",
+   "debit": 2.4
+  },
+  {
+   "date": "23/11/2026",
+   "day": 23,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 191126 SANEF           SENLIS          CARTE   4974XXXXXXXX5607",
+   "debit": 14.1
+  },
+  {
+   "date": "23/11/2026",
+   "day": 23,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 191126 SANEF           SENLIS          CARTE   4974XXXXXXXX5607",
+   "debit": 14.1
+  },
+  {
+   "date": "23/11/2026",
+   "day": 23,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 211126 4DCCEC05-1064-4 CARTE   4974XXXXXXXX9665                FRA       92,52EUR",
+   "debit": 92.52
+  },
+  {
+   "date": "23/11/2026",
+   "day": 23,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 211126 EASYJET AIR KDQ CARTE   4974XXXXXXXX9665                FRA      179,00EUR",
+   "debit": 179.0
+  },
+  {
+   "date": "23/11/2026",
+   "day": 23,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 211126 SNCF-VOYAGEURS  PARIS 10        CARTE   4974XXXXXXXX9665",
+   "debit": 139.0
+  },
+  {
+   "date": "20/11/2026",
+   "day": 20,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 191126 BIGMAO          ASNIERES SUR    CARTE   4974XXXXXXXX9665",
+   "debit": 19.8
+  },
+  {
+   "date": "20/11/2026",
+   "day": 20,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 191126 MAXICOFFEE GC   DAUMESNIL       CARTE   4974XXXXXXXX5607",
+   "debit": 2.4
+  },
+  {
+   "date": "20/11/2026",
+   "day": 20,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 191126 MC DO           CHALONS EN CH   CARTE   4974XXXXXXXX5607",
+   "debit": 32.35
+  },
+  {
+   "date": "19/11/2026",
+   "day": 19,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 181126 AMAZON MEDIA EU PARIS2105887/   CARTE   4974XXXXXXXX9665",
+   "debit": 80.0
+  },
+  {
+   "date": "19/11/2026",
+   "day": 19,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 181126 INDIGOS92008    RUEIL-S92008/   CARTE   4974XXXXXXXX9665",
+   "debit": 3.7
+  },
+  {
+   "date": "19/11/2026",
+   "day": 19,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 181126 STATIONNEMENT   COLOMBES        CARTE   4974XXXXXXXX9665",
+   "debit": 1.2
+  },
+  {
+   "date": "19/11/2026",
+   "day": 19,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - STG - ORDI6071724 /BEN STG ORLY /REFDO STG /REF K FACT - STG - ORDI6071724",
+   "debit": 12871.91
+  },
+  {
+   "date": "18/11/2026",
+   "day": 18,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 171126 CASA COSA       PARIS           CARTE   4974XXXXXXXX9665",
+   "debit": 20.9
+  },
+  {
+   "date": "18/11/2026",
+   "day": 18,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 171126 SERVICE NAVIGO  PARIS2209524/   CARTE   4974XXXXXXXX9665",
+   "debit": 25.5
+  },
+  {
+   "date": "17/11/2026",
+   "day": 17,
+   "month": 11,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61897694",
+   "debit": 4374.31
+  },
+  {
+   "date": "17/11/2026",
+   "day": 17,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 161126 FLV COMPTOIR    MONTESSON       CARTE   4974XXXXXXXX9665",
+   "debit": 21.9
+  },
+  {
+   "date": "17/11/2026",
+   "day": 17,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 161126 SHOPIFY* 623903 CARTE   4974XXXXXXXX9665                IRL       68,00+COMMISSION : 2,68        TAUX DE CHANGE : 0,9075",
+   "debit": 64.39
+  },
+  {
+   "date": "17/11/2026",
+   "day": 17,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA URSSAF D ILE DE FRANCE ECH/171126 ID EMETTEUR/FR86ZZZ112534 MDT/T1125348835964050002677766650740818 REF/BQE111726320072537RCUR000109165 LIB/UR 117000001564574976    OCT 26788617793000171126",
+   "debit": 3808.0
+  },
+  {
+   "date": "16/11/2026",
+   "day": 16,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 141126 DP* DODOPAY NAN CARTE   4974XXXXXXXX9665                GBR       43,44EUR",
+   "debit": 43.44
+  },
+  {
+   "date": "16/11/2026",
+   "day": 16,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 141126 EASY CHARGE SER CARTE   4974XXXXXXXX9665                FRA       24,22EUR",
+   "debit": 24.22
+  },
+  {
+   "date": "16/11/2026",
+   "day": 16,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 141126 LAPOSTE G940580 LE PERREUX/MA   CARTE   4974XXXXXXXX5607",
+   "debit": 22.05
+  },
+  {
+   "date": "13/11/2026",
+   "day": 13,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 111126 UBER *TRIP HELP CARTE   4974XXXXXXXX9665                FRA       30,94EUR",
+   "debit": 30.94
+  },
+  {
+   "date": "13/11/2026",
+   "day": 13,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 121126 BOLT.EUO2611121 VANA-L UNA TN   CARTE   4974XXXXXXXX5607",
+   "debit": 19.9
+  },
+  {
+   "date": "13/11/2026",
+   "day": 13,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 121126 PAUL            COLOMBIER SAU   CARTE   4974XXXXXXXX5607",
+   "debit": 30.4
+  },
+  {
+   "date": "13/11/2026",
+   "day": 13,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 121126 SUMUP  *A M TAX CARTE   4974XXXXXXXX9665                FRA       19,60EUR",
+   "debit": 19.6
+  },
+  {
+   "date": "13/11/2026",
+   "day": 13,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 121126 UBER *TRIP HELP CARTE   4974XXXXXXXX5607                FRA       17,95EUR",
+   "debit": 17.95
+  },
+  {
+   "date": "13/11/2026",
+   "day": 13,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 121126 UBER *TRIP HELP CARTE   4974XXXXXXXX5607                FRA       20,95EUR",
+   "debit": 20.95
+  },
+  {
+   "date": "13/11/2026",
+   "day": 13,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA FREE PRO ECH/131126 ID EMETTEUR/FR16ZZZ521291 MDT/JNRUMKFACTORY0000000020240909143739 REF/33247046 LIB/FACTURE FREEPRO 16/11/2026 F202611049410",
+   "debit": 23.99
+  },
+  {
+   "date": "12/11/2026",
+   "day": 12,
+   "month": 11,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 00793 61906933",
+   "debit": 872.09
+  },
+  {
+   "date": "12/11/2026",
+   "day": 12,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 101126 EV CARS         CARTE   4974XXXXXXXX7504                FRA       18,35EUR",
+   "debit": 18.35
+  },
+  {
+   "date": "12/11/2026",
+   "day": 12,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 101126 FACEBK *LAFU8G6 CARTE   4974XXXXXXXX9665                IRL       58,41EUR",
+   "debit": 58.41
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 091126 B.MARGUERITE    ARZON           CARTE   4974XXXXXXXX5607",
+   "debit": 115.3
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 091126 E.LECLERC       BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 26.09
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 091126 JCBT56          BAILLY          CARTE   4974XXXXXXXX5607",
+   "debit": 120.0
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA TOTALENERGIES MARKETING FRANCE ECH/101126 ID EMETTEUR/FR46ZZZ002674 MDT/FR0100CORCCA26000028313 REF/I0000096268792-010032089012802026 LIB//INV/F6Y74906/0087585935 //20261103-SAGR4",
+   "debit": 140.4
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ARKOSE - 2026-113 112 /BEN ARKOSE ET ASSOCIES /REFDO ARKOSE /REF K FACT - ARKOSE - 2026-113 112",
+   "debit": 3142.86
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280467764 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280467764",
+   "debit": 13487.69
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280468088 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280468088",
+   "debit": 5253.57
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280468298 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280468298",
+   "debit": 14860.7
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280468526 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280468526",
+   "debit": 30038.74
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280468612 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280468612",
+   "debit": 713.12
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BROCARD - 862 /BEN SARL AGENCE BROCARD /REFDO BROCARD /REF K FACT - BROCARD - 862",
+   "debit": 616.82
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - DK PART - PRE2916 + SAL475 /BEN DK PARTNERS /REFDO DK PART /REF K FACT - DK PART PRE2916 SAL475",
+   "debit": 1222.2
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ECOLISE - F2021-0000646 /BEN ECOLISE /REFDO ECOLISE /REF K FACT - ECOLISE - F2021-0000646",
+   "debit": 144.0
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - HIGHCO - 20260944282 /BEN HIGHCO DATA SAS /REFDO HIGHCO /REF K FACT - HIGHCO - 20260944282",
+   "debit": 65.71
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - HIGHCO - P26100000343 / OFFRE 26/27 0,30E /BEN HIGHCO DATA SAS /REFDO HIGHCO /REF K FACT - HIGHCO - P26100000343 /",
+   "debit": 6000.0
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - INEXTENSO - 2721 2510 2582 /BEN SELAS IN EXTENSO AVOCATS PARISILE-DE-FRANCE /REFDO IN EXTENSO /REF K FACT - INEXTENSO - 2721 2510 2582",
+   "debit": 3386.64
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - PMO - FA262387 /BEN SARL AB PALETTES /REFDO PMO /REF K FACT - PMO - FA262387",
+   "debit": 504.0
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - REMB - AVANCE FRAIS - MOVINPLANNERS /BEN CAMILLE ARNOULD /REFDO MOVINPLANNER /REF K FACT - REMB - AVANCE FRAIS - MOVI",
+   "debit": 110.0
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SAMADA - 211413997 + 211413959 /BEN SNC SAMADA /REFDO - /REF K FACT - SAMADA - SEPT 26",
+   "debit": 1533.48
+  },
+  {
+   "date": "10/11/2026",
+   "day": 10,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SUPPLYFRESH - F2026090006 + A2026090001 /BEN SUPPLYFRESH /REFDO SUPPLYFRESH /REF K FACT - SUPPLYFRESH - F2026090006",
+   "debit": 5281.92
+  },
+  {
+   "date": "06/11/2026",
+   "day": 6,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 051126 CIRAGAN         DRANCY          CARTE   4974XXXXXXXX9665",
+   "debit": 81.0
+  },
+  {
+   "date": "06/11/2026",
+   "day": 6,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - RI 93 - REMB ARN - CC /BEN CAMILLE ARNOULD /REFDO RI93 BPI /REF K FACT - RI 93 - REMB ARN - CC",
+   "debit": 208.33
+  },
+  {
+   "date": "06/11/2026",
+   "day": 6,
+   "month": 11,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - RI 93 BPI - REMB PACAU /BEN ANTHONY PACAU /REFDO K FACT - RI 93  261106175714573 /REF ZZ1LHTMHGO0JAHX65",
+   "debit": 458.33
+  },
+  {
+   "date": "05/11/2026",
+   "day": 5,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 041126 SNCF VOYAGEURS  COLOMBES        CARTE   4974XXXXXXXX7504",
+   "debit": 25.5
+  },
+  {
+   "date": "05/11/2026",
+   "day": 5,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA ALPHABET FRANCE FLEET MANAGEMENT ECH/051126 ID EMETTEUR/DE23ZZZ00000024096 MDT/FR-3731843-000002 REF/3300181645 LIB/003300181645 CONSEIL DE 05.11.2026",
+   "debit": 3129.05
+  },
+  {
+   "date": "05/11/2026",
+   "day": 5,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA AXA ECH/051126 ID EMETTEUR/FR14ZZZ391832 MDT/00AX000000000026091958 REF/I0001006440137 LIB/I0001006440137-CONTRAT0000022874415804",
+   "debit": 153.0
+  },
+  {
+   "date": "05/11/2026",
+   "day": 5,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA KEREIS FRANCE ECH/051126 ID EMETTEUR/FR57ZZZ850159 MDT/M0000000000000000000000000009790687 REF/XXXXXXXXX0000010539860022982950 LIB/.",
+   "debit": 12.09
+  },
+  {
+   "date": "05/11/2026",
+   "day": 5,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA KEREIS FRANCE ECH/051126 ID EMETTEUR/FR57ZZZ850159 MDT/M0000000000000000000000000009790739 REF/XXXXXXXXX0000010539900022982968 LIB/.",
+   "debit": 8.12
+  },
+  {
+   "date": "03/11/2026",
+   "day": 3,
+   "month": 11,
+   "year": 2026,
+   "libelle": "COMMISSIONS FACTURE NUMERO 20261001109925347",
+   "debit": 33.0
+  },
+  {
+   "date": "03/11/2026",
+   "day": 3,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 021126 INDIGO0750804   PARIS0750804/   CARTE   4974XXXXXXXX5607",
+   "debit": 15.95
+  },
+  {
+   "date": "03/11/2026",
+   "day": 3,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 021126 STEDO           PARIS           CARTE   4974XXXXXXXX9665",
+   "debit": 64.9
+  },
+  {
+   "date": "03/11/2026",
+   "day": 3,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 301026 SANEF           SENLIS          CARTE   4974XXXXXXXX9665",
+   "debit": 19.5
+  },
+  {
+   "date": "03/11/2026",
+   "day": 3,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 301026 SANEF           SENLIS          CARTE   4974XXXXXXXX9665",
+   "debit": 19.5
+  },
+  {
+   "date": "03/11/2026",
+   "day": 3,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA EPS ECH/031126 ID EMETTEUR/FR13ZZZ262161 MDT/02827330001 REF/02199-000037620 LIB/EPS  REF. 2283308 FACTURE  ECHEANCE 102026 NO S102634900",
+   "debit": 59.16
+  },
+  {
+   "date": "02/11/2026",
+   "day": 2,
+   "month": 11,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61821161",
+   "debit": 927.43
+  },
+  {
+   "date": "02/11/2026",
+   "day": 2,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 301026 AUTOUR DU BILLI NOGENT SUR MA   CARTE   4974XXXXXXXX5607",
+   "debit": 64.8
+  },
+  {
+   "date": "02/11/2026",
+   "day": 2,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 301026 EV CARS         CARTE   4974XXXXXXXX9665                FRA       30,18EUR",
+   "debit": 30.18
+  },
+  {
+   "date": "02/11/2026",
+   "day": 2,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 301026 LA GRIGNOTE     LILLERS         CARTE   4974XXXXXXXX5607",
+   "debit": 10.1
+  },
+  {
+   "date": "02/11/2026",
+   "day": 2,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 301026 LA GRIGNOTE     LILLERS         CARTE   4974XXXXXXXX5607",
+   "debit": 10.6
+  },
+  {
+   "date": "02/11/2026",
+   "day": 2,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 301026 TCS             VELIZY VILLAC   CARTE   4974XXXXXXXX5607",
+   "debit": 9.48
+  },
+  {
+   "date": "02/11/2026",
+   "day": 2,
+   "month": 11,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 301026 TCS             VELIZY VILLAC   CARTE   4974XXXXXXXX7504",
+   "debit": 25.59
+  },
+  {
+   "date": "02/11/2026",
+   "day": 2,
+   "month": 11,
+   "year": 2026,
+   "libelle": "PRLV SEPA NATIOCREDIMURS ECH/021126 ID EMETTEUR/FR73ZZZ210447 MDT/SIEN1800144065 REF/.1A1S15213001021126EPG30Z57924 LIB/NATIOCREDIMURS          /A1S15213/.1A1S15213001021126EPG30Z57924 /SIEN1800144065                 /FLGPZ100930",
+   "debit": 1456.56
+  },
+  {
+   "date": "30/10/2026",
+   "day": 30,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 271026 ITM DAUMESNIL   PARIS           CARTE   4974XXXXXXXX5607",
+   "debit": 24.06
+  },
+  {
+   "date": "30/10/2026",
+   "day": 30,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281026 L OGRE          PARIS           CARTE   4974XXXXXXXX5607",
+   "debit": 296.5
+  },
+  {
+   "date": "30/10/2026",
+   "day": 30,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA CHRONOFRESH ECH/301026 ID EMETTEUR/FR29ZZZ611849 MDT/00A33707450 REF/S03805393/2026-10-30 LIB/CONTRAT 33707450NO 25350036-25350037",
+   "debit": 845.89
+  },
+  {
+   "date": "30/10/2026",
+   "day": 30,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA STEF INTERNATIONAL ECH/301026 ID EMETTEUR/FR84ZZZ81654D MDT/++0E0393C1780020240813113836 REF/4000002642 LIB/INV/E3626FC031258 30.9.2026",
+   "debit": 493.78
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281026 CIRAGAN         DRANCY          CARTE   4974XXXXXXXX9665",
+   "debit": 28.5
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281026 TCS             VELIZY VILLAC   CARTE   4974XXXXXXXX5607",
+   "debit": 26.96
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281026 TCS             VELIZY VILLAC   CARTE   4974XXXXXXXX7504",
+   "debit": 20.96
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281026 TCS             VELIZY VILLAC   CARTE   4974XXXXXXXX9665",
+   "debit": 27.32
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281026 TEMU            CARTE   4974XXXXXXXX9665                IRL      291,94EUR",
+   "debit": 291.94
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 281026 VISTAPRINT      VENLO           CARTE   4974XXXXXXXX9665",
+   "debit": 78.39
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA EDF ECH/291026 ID EMETTEUR/FR47EDF001007 MDT/MA970001710298 REF/Z005613109011 99285 2   FELIX   992 LIB/K FACTORY                REF EDF:5613109011 RUM:MA970001710298 E 2026-10-29",
+   "debit": 182.51
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ARN AE - OCT 26 /BEN CAMILLE ARNOULD /REFDO - /REF K FACT - ARN AE - OCT 26",
+   "debit": 3000.0
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - MANDAT - OCT 26 /BEN CAMILLE ARNOULD /REFDO - /REF K FACT - MANDAT - OCT 26",
+   "debit": 262.26
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - OCT 26 /BEN ASSIATOU DIALLO /REFDO - /REF K FACT - SALAIRE - OCT 26",
+   "debit": 305.17
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - OCT 26 /BEN MAHDIA FOUSSENI /REFDO - /REF K FACT - SALAIRE - OCT 26",
+   "debit": 1955.3
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - OCT 26 /BEN MEHDI HADI AISSA /REFDO - /REF K FACT - SALAIRE - OCT 26",
+   "debit": 1390.54
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - OCT 26 /BEN MME BOUCHER-BRUNET LILY /REFDO - /REF K FACT - SALAIRE - OCT 26",
+   "debit": 1191.04
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - MANDAT - OCT 26 /BEN ANTHONY PACAU /REFDO K FACT - MANDAT 261029162539388 /REF ZZ1LG4FD6W9JMF93I",
+   "debit": 241.6
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - PACAU AE - OCT 26 /BEN ANTHONY PACAU /REFDO K FACT - PACAU  261029162622630 /REF ZZ1LG4FHF7QY7XR6Y",
+   "debit": 3000.0
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - SALAIRE - OCT 26 /BEN GILLIANE COROLLER /REFDO K FACT - SALAIR 261029161848078 /REF ZZ1LG4E8NP45P78SL",
+   "debit": 2020.72
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - SALAIRE - OCT 26 /BEN LEA SMITH /REFDO K FACT - SALAIR 261029162309436 /REF ZZ1LG4EYEOJGKUJMY",
+   "debit": 799.06
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - SALAIRE - OCT 26 /BEN M LOPES BASTIEN /REFDO K FACT - SALAIR 261029162221193 /REF ZZ1LG4ETMPXN9YDAA",
+   "debit": 1174.32
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - SALAIRE - OCT 26 /BEN M LUDOVIC ARNOULD /REFDO K FACT - SALAIR 261029161657394 /REF ZZ1LG4DXR5YORZHS5",
+   "debit": 1354.22
+  },
+  {
+   "date": "29/10/2026",
+   "day": 29,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - SALAIRE - OCT 26 /BEN MAHDIA FOUSSENI /REFDO K FACT - SALAIR 261029162024616 /REF ZZ1LG4EI6NFVQYCJF",
+   "debit": 153.36
+  },
+  {
+   "date": "28/10/2026",
+   "day": 28,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 241026 SACISO          RAMBERVILLERS   CARTE   4974XXXXXXXX9665",
+   "debit": 150.24
+  },
+  {
+   "date": "28/10/2026",
+   "day": 28,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 271026 LAPOSTE L920250 COLOMBES        CARTE   4974XXXXXXXX7504",
+   "debit": 7.56
+  },
+  {
+   "date": "27/10/2026",
+   "day": 27,
+   "month": 10,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61829309",
+   "debit": 924.71
+  },
+  {
+   "date": "27/10/2026",
+   "day": 27,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 221026 OCTOPUS ELECTRO CARTE   4974XXXXXXXX5607                GBR       11,50EUR",
+   "debit": 11.5
+  },
+  {
+   "date": "27/10/2026",
+   "day": 27,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 221026 UBER *EATS HELP CARTE   4974XXXXXXXX9665                NLD       24,59EUR",
+   "debit": 24.59
+  },
+  {
+   "date": "27/10/2026",
+   "day": 27,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 261026 E.LECLERC       BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 87.91
+  },
+  {
+   "date": "27/10/2026",
+   "day": 27,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 261026 TOM INVEST      ASNIERES-SUR-   CARTE   4974XXXXXXXX9665",
+   "debit": 59.7
+  },
+  {
+   "date": "26/10/2026",
+   "day": 26,
+   "month": 10,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61768781",
+   "debit": 4527.93
+  },
+  {
+   "date": "26/10/2026",
+   "day": 26,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA GIE AG2R REUNICA ECH/261026 ID EMETTEUR/FR78ZZZ429674 MDT/SCA700GCEE003995536X REF/A70013939548 LIB/RETRAITE - GIE AG2R REUNICA - 202609M - SIRET 88359640500026 - A70013939548",
+   "debit": 571.08
+  },
+  {
+   "date": "26/10/2026",
+   "day": 26,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA GOCARDLESS ECH/261026 ID EMETTEUR/FR9300085966A MDT/BIUX-KPPTGGTQJ9KEF REF/D-006V4RTWHZEY LIB/REF-C12D4CD6060BF1C479",
+   "debit": 1500.0
+  },
+  {
+   "date": "26/10/2026",
+   "day": 26,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA ORANGE SA ECH/261026 ID EMETTEUR/FR18ZZZ002305 MDT/M0059690612 REF/1B753P353 B753P3536H579E LIB/VOTRE ABONNEMENT FIBRE (FACTURE: XXXXX3536H5) - P",
+   "debit": 159.05
+  },
+  {
+   "date": "23/10/2026",
+   "day": 23,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 221026 PRETAMANGER     PARIS           CARTE   4974XXXXXXXX9665",
+   "debit": 38.7
+  },
+  {
+   "date": "23/10/2026",
+   "day": 23,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 221026 VISTAPRINT      VENLO           CARTE   4974XXXXXXXX9665",
+   "debit": 406.31
+  },
+  {
+   "date": "22/10/2026",
+   "day": 22,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 211026 TCS             VELIZY VILLAC   CARTE   4974XXXXXXXX9665",
+   "debit": 23.16
+  },
+  {
+   "date": "22/10/2026",
+   "day": 22,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 211026 TCS             VELIZY VILLAC   CARTE   4974XXXXXXXX9665",
+   "debit": 26.84
+  },
+  {
+   "date": "21/10/2026",
+   "day": 21,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 201026 MAMA KITCHEN    MASSY           CARTE   4974XXXXXXXX9665",
+   "debit": 64.2
+  },
+  {
+   "date": "21/10/2026",
+   "day": 21,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA B2B DGFIP IMPOT 0930460 ECH/211026 ID EMETTEUR/FR46ZZZ005002 MDT/NN883596405DGFIP2020001905KE78UUYN REF/320930460NRO71BSPJNUBE5FIKZDE3B5LA LIB/TLR SEPA DGFIP IMPOT-PAS-DSN-15102026-092026-88359640500026",
+   "debit": 96.0
+  },
+  {
+   "date": "21/10/2026",
+   "day": 21,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA CEP TRESO SANTE PREV ECH/211026 ID EMETTEUR/FR94ZZZ628721 MDT/0942000000324757AG2R LAMONDIALE REF/DSN330QJ7026M29226  03720195001 LIB/CEP TRESO SANTE PREV/DSN330QJ7026M29226  03720195001/0942000000324757AG2R LAMONDIALE",
+   "debit": 1187.12
+  },
+  {
+   "date": "21/10/2026",
+   "day": 21,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA CEP TRESO SANTE PREV ECH/211026 ID EMETTEUR/FR94ZZZ628721 MDT/0942000000324757AG2R LAMONDIALE REF/DSN336522008P29226  03720195001 LIB/CEP TRESO SANTE PREV/DSN336522008P29226  03720195001/0942000000324757AG2R LAMONDIALE",
+   "debit": 709.46
+  },
+  {
+   "date": "21/10/2026",
+   "day": 21,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA CEP TRESO SANTE PREV ECH/211026 ID EMETTEUR/FR94ZZZ628721 MDT/0942000000324757AG2R LAMONDIALE REF/DSN336522009P29226  03720195001 LIB/CEP TRESO SANTE PREV/DSN336522009P29226  03720195001/0942000000324757AG2R LAMONDIALE",
+   "debit": 70.04
+  },
+  {
+   "date": "21/10/2026",
+   "day": 21,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - CABINET BLONDIEAU /BEN ALEXANDRE BLONDIEAU AVOCAT /REFDO 2026-10-005 /REF K FACT - CABINET BLONDIEAU",
+   "debit": 1200.0
+  },
+  {
+   "date": "21/10/2026",
+   "day": 21,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - NEOCOLOR - AR NAR2521321 /BEN NEO COLOR /REFDO K FACT - NEOCOL 261021095517049 /REF ZZ1LEDLD6DY3A2XPQ",
+   "debit": 1215.0
+  },
+  {
+   "date": "20/10/2026",
+   "day": 20,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 191026 VIPARIS PNV PKG VILLEPINTE      CARTE   4974XXXXXXXX9665",
+   "debit": 30.0
+  },
+  {
+   "date": "19/10/2026",
+   "day": 19,
+   "month": 10,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61897694",
+   "debit": 4374.31
+  },
+  {
+   "date": "19/10/2026",
+   "day": 19,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 161026 CREEM*CAKU AI   CARTE   4974XXXXXXXX9665                EST       35,88+COMMISSION : 1,83        TAUX DE CHANGE : 0,89715719",
+   "debit": 34.02
+  },
+  {
+   "date": "19/10/2026",
+   "day": 19,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 161026 LAPOSTE G920040 ASNIERES PPAL   CARTE   4974XXXXXXXX9665",
+   "debit": 15.12
+  },
+  {
+   "date": "19/10/2026",
+   "day": 19,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 171026 SHOPIFY* 606762 CARTE   4974XXXXXXXX9665                IRL       68,00+COMMISSION : 2,65        TAUX DE CHANGE : 0,89235294",
+   "debit": 63.33
+  },
+  {
+   "date": "16/10/2026",
+   "day": 16,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 151026 CERTAS ESSOF243 LE PERREUX SU   CARTE   4974XXXXXXXX5607",
+   "debit": 82.4
+  },
+  {
+   "date": "16/10/2026",
+   "day": 16,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 151026 TRAINLINE       CARTE   4974XXXXXXXX9665                FRA       89,00EUR",
+   "debit": 89.0
+  },
+  {
+   "date": "16/10/2026",
+   "day": 16,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA URSSAF D ILE DE FRANCE ECH/161026 ID EMETTEUR/FR86ZZZ112534 MDT/T1125348835964050002677766650740818 REF/BQE111726288072711RCUR000101313 LIB/UR 117000001564574976    SEPT26788617793000161026",
+   "debit": 2120.0
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 141026 DP* DODOPAY NAN CARTE   4974XXXXXXXX9665                GBR       42,78EUR",
+   "debit": 42.78
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA FREE PRO ECH/151026 ID EMETTEUR/FR16ZZZ521291 MDT/JNRUMKFACTORY0000000020240909143739 REF/32055258 LIB/FACTURE FREEPRO 15/10/2026 F202610050081",
+   "debit": 23.99
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280466861 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280466861",
+   "debit": 5063.16
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280466862 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280466862",
+   "debit": 17980.85
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280466863 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280466863",
+   "debit": 643.44
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280467161 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280467161",
+   "debit": 602.75
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280467162 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280467162",
+   "debit": 13574.98
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BONCOLAC - 1280467431 /BEN BONCOLAC SAS /REFDO BONCOLAC /REF K FACT - BONCOLAC - 1280467431",
+   "debit": 19312.09
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BROCARD - 832 /BEN SARL AGENCE BROCARD /REFDO BROCARD /REF K FACT - BROCARD - 832",
+   "debit": 449.47
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - CAP FRAIS - 03 04 08 2026 /BEN CAP FRAIS /REFDO CAP FRAIS /REF K FACT - CAP FRAIS - 03 04 08 2026",
+   "debit": 2347.62
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - DK PART - SAL0000323 /BEN DK PARTNERS /REFDO DK PART /REF K FACT - DK PART - SAL0000323",
+   "debit": 1134.0
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - DK PART - SAL0000407 /BEN DK PARTNERS /REFDO DK PART /REF K FACT - DK PART - SAL0000407",
+   "debit": 604.8
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ELLIPSON - 260413 /BEN S.A.R.L. ELLIPSON /REFDO ELLIPSON /REF K FACT - ELLIPSON - 260413",
+   "debit": 4020.0
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - FLECHARD - 00054110 /BEN FLECHARD LAITERIE DU PONT MORIN SAS /REFDO FLECHARD /REF K FACT - FLECHARD - 00054110",
+   "debit": 718.46
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - HIGHCO - 20260841618 /BEN HIGHCO DATA SAS /REFDO HIGHCO /REF K FACT - HIGHCO - 20260841618",
+   "debit": 62.87
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - JAMYSO - FAC00005282 /BEN JAMYSO /REFDO JAMYSO /REF K FACT - JAMYSO - FAC00005282",
+   "debit": 444.0
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - LECASUD - C6001810 /BEN LECLERC APPROVISIONNEMENT SUD (LECASUD) /REFDO LECASUD /REF K FACT - LECASUD - C6001810",
+   "debit": 1560.0
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - NOUGAT - 26008405 /BEN NOUGAT CHABERT ET GUILLOT /REFDO NOUGAT /REF K FACT - NOUGAT - 26008405",
+   "debit": 225.83
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - PMO - FA262080 /BEN SARL AB PALETTES /REFDO PMO /REF K FACT - PMO - FA262080",
+   "debit": 506.4
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALSIFY - FR-8856 /BEN ALKEMICS, SAS (SALSIFY) /REFDO SALSIFY /REF K FACT - SALSIFY - FR-8856",
+   "debit": 756.0
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SAMADA - AOUT 26 /BEN SNC SAMADA /REFDO SAMADA /REF K FACT - SAMADA - AOUT 26",
+   "debit": 1258.75
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SCAPNOR - 260600372 /BEN SCAPNOR /REFDO SCAPNOR /REF K FACT - SCAPNOR - 260600372",
+   "debit": 1519.1
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SCAPNOR - 70711662 /BEN SCAPNOR /REFDO SCAPNOR /REF K FACT - SCAPNOR - 70711662",
+   "debit": 720.0
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SERTIC - 0000032-26000070 /BEN SERTIC DRANCY SNC /REFDO SERTIC /REF K FACT - SERTIC - 0000032-26000070",
+   "debit": 11291.02
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SIDELY - 2322C73A-3280 /BEN SIDELY /REFDO SIDELY /REF K FACT - SIDELY - 2322C73A-3280",
+   "debit": 1529.28
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - STG - ORDI6071344 /BEN STG ORLY /REFDO STG /REF K FACT - STG - ORDI6071344",
+   "debit": 9013.08
+  },
+  {
+   "date": "15/10/2026",
+   "day": 15,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SUPPLYFRESH - F2026080030 /BEN SUPPLYFRESH /REFDO SUPPLYFRESH /REF K FACT - SUPPLYFRESH - F2026080030",
+   "debit": 426.0
+  },
+  {
+   "date": "14/10/2026",
+   "day": 14,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 121026 AMAZON PAYMENTS PARIS2441535/   CARTE   4974XXXXXXXX5607",
+   "debit": 30.56
+  },
+  {
+   "date": "13/10/2026",
+   "day": 13,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 121026 RELAIS DE DRANC DRANCY          CARTE   4974XXXXXXXX9665",
+   "debit": 90.86
+  },
+  {
+   "date": "13/10/2026",
+   "day": 13,
+   "month": 10,
+   "year": 2026,
+   "libelle": "INTERETS ET COMMISSIONS",
+   "debit": 88.21
+  },
+  {
+   "date": "13/10/2026",
+   "day": 13,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA AXA ECH/131026 ID EMETTEUR/FR14ZZZ391832 MDT/00AX000000000026091958 REF/I0001001209906 LIB/I0001001209906-CONTRAT0000022874415804",
+   "debit": 264.01
+  },
+  {
+   "date": "12/10/2026",
+   "day": 12,
+   "month": 10,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 00793 61906933",
+   "debit": 872.09
+  },
+  {
+   "date": "12/10/2026",
+   "day": 12,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 091026 AUBERGE AVEYRON PARIS 12        CARTE   4974XXXXXXXX5607",
+   "debit": 120.0
+  },
+  {
+   "date": "12/10/2026",
+   "day": 12,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 101026 SK FOOD ET BEVE ASNIERES SUR    CARTE   4974XXXXXXXX9665",
+   "debit": 91.1
+  },
+  {
+   "date": "09/10/2026",
+   "day": 9,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 071026 PRINTABOUT B.V. CARTE   4974XXXXXXXX5607                NLD    35,38EUR",
+   "debit": 35.38
+  },
+  {
+   "date": "08/10/2026",
+   "day": 8,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 071026 AMAZON PAYMENTS PARIS2441535/   CARTE   4974XXXXXXXX5607",
+   "debit": 27.34
+  },
+  {
+   "date": "07/10/2026",
+   "day": 7,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 061026 RELAIS DES MARE NOGENT SUR MA   CARTE   4974XXXXXXXX5607",
+   "debit": 65.65
+  },
+  {
+   "date": "07/10/2026",
+   "day": 7,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA AXA ECH/071026 ID EMETTEUR/FR14ZZZ391832 MDT/00AX000000000015455728 REF/I0000998408427 LIB/I0000998408427-CONTRAT0000010699579604",
+   "debit": 384.73
+  },
+  {
+   "date": "07/10/2026",
+   "day": 7,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA AXA ECH/071026 ID EMETTEUR/FR14ZZZ391832 MDT/00AX000000000026070352 REF/I0000998423910 LIB/I0000998423910-CONTRAT0000011516711804",
+   "debit": 300.13
+  },
+  {
+   "date": "06/10/2026",
+   "day": 6,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 051026 E.LECLERC       BOBIGNY CEDEX   CARTE   4974XXXXXXXX9665",
+   "debit": 9.81
+  },
+  {
+   "date": "06/10/2026",
+   "day": 6,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 051026 LAPOSTE G920040 ASNIERES PPAL   CARTE   4974XXXXXXXX9665",
+   "debit": 8.34
+  },
+  {
+   "date": "06/10/2026",
+   "day": 6,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - IK - ARNOULD - SEPT 26 /BEN CAMILLE ARNOULD /REFDO IK /REF K FACT - IK - ARNOULD - SEPT 26",
+   "debit": 604.18
+  },
+  {
+   "date": "06/10/2026",
+   "day": 6,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - IK - PACAU - SEPT 26 /BEN ANTHONY PACAU /REFDO IK /REF K FACT - IK - PACAU - SEPT 26",
+   "debit": 656.8
+  },
+  {
+   "date": "06/10/2026",
+   "day": 6,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - RI 93 + BPI - REMB PACAU /BEN ANTHONY PACAU /REFDO RES INITIATI /REF K FACT - RI 93 + BPI - REMB PACAU",
+   "debit": 458.33
+  },
+  {
+   "date": "06/10/2026",
+   "day": 6,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - RI 93 - REMB ARN - CC /BEN CAMILLE ARNOULD /REFDO RES INITIATI /REF K FACT - RI 93 - REMB ARN - CC",
+   "debit": 208.33
+  },
+  {
+   "date": "05/10/2026",
+   "day": 5,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 021026 EVENT MEDIA     PARIS           CARTE   4974XXXXXXXX5607",
+   "debit": 10.1
+  },
+  {
+   "date": "05/10/2026",
+   "day": 5,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 051026 BADGESIAL       PARIS LA DEFE   CARTE   4974XXXXXXXX5607",
+   "debit": 10.0
+  },
+  {
+   "date": "05/10/2026",
+   "day": 5,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA AXA ECH/051026 ID EMETTEUR/FR14ZZZ391832 MDT/00AX000000000015455728 REF/I0000996701554 LIB/I0000996701554-CONTRAT0000010699579604",
+   "debit": 459.82
+  },
+  {
+   "date": "05/10/2026",
+   "day": 5,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA KEREIS FRANCE ECH/051026 ID EMETTEUR/FR57ZZZ850159 MDT/M0000000000000000000000000009790687 REF/XXXXXXXXX0000010539860022402545 LIB/.",
+   "debit": 12.09
+  },
+  {
+   "date": "05/10/2026",
+   "day": 5,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA KEREIS FRANCE ECH/051026 ID EMETTEUR/FR57ZZZ850159 MDT/M0000000000000000000000000009790739 REF/XXXXXXXXX0000010539900022402599 LIB/.",
+   "debit": 8.12
+  },
+  {
+   "date": "02/10/2026",
+   "day": 2,
+   "month": 10,
+   "year": 2026,
+   "libelle": "COMMISSIONS FACTURE NUMERO 20260901099826575",
+   "debit": 33.0
+  },
+  {
+   "date": "02/10/2026",
+   "day": 2,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 011026 RELAIS BOBIGNY  BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 84.0
+  },
+  {
+   "date": "02/10/2026",
+   "day": 2,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ARN AE - SEPT 26 /BEN CAMILLE ARNOULD /REFDO - /REF K FACT - ARN AE - SEPT 26",
+   "debit": 3000.0
+  },
+  {
+   "date": "02/10/2026",
+   "day": 2,
+   "month": 10,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - PACAU AE - SEPT 26 /BEN ANTHONY PACAU /REFDO K FACT - PACAU  261002183111379 /REF ZZ1LAFLBHZNE6JIYO",
+   "debit": 3000.0
+  },
+  {
+   "date": "01/10/2026",
+   "day": 1,
+   "month": 10,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61821161",
+   "debit": 927.43
+  },
+  {
+   "date": "01/10/2026",
+   "day": 1,
+   "month": 10,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 300926 TEMU            CARTE   4974XXXXXXXX9665                IRL    29,76EUR",
+   "debit": 29.76
+  },
+  {
+   "date": "01/10/2026",
+   "day": 1,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA EPS ECH/011026 ID EMETTEUR/FR13ZZZ262161 MDT/02827330001 REF/02176-000018567 LIB/EPS  REF. 2283308 FACTURE  ECHEANCE 092026 NO S102634899",
+   "debit": 59.16
+  },
+  {
+   "date": "01/10/2026",
+   "day": 1,
+   "month": 10,
+   "year": 2026,
+   "libelle": "PRLV SEPA NATIOCREDIMURS ECH/011026 ID EMETTEUR/FR73ZZZ210447 MDT/SIEN1800144065 REF/.1A1S15213001011026EPG23Z99046 LIB/NATIOCREDIMURS          /A1S15213/.1A1S15213001011026EPG23Z99046 /SIEN1800144065                 /FLGPY956173",
+   "debit": 1456.56
+  },
+  {
+   "date": "30/09/2026",
+   "day": 30,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 290926 RELAIS BOBIGNY  BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 37.43
+  },
+  {
+   "date": "30/09/2026",
+   "day": 30,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 290926 VOIRIE MASSY    MASSY           CARTE   4974XXXXXXXX5607",
+   "debit": 4.35
+  },
+  {
+   "date": "30/09/2026",
+   "day": 30,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA B2B PETIT FORESTIER LOCATION ECH/300926 ID EMETTEUR/FR91ZZZ343595 MDT/PFLO-CL6141924-1 REF/3100059214",
+   "debit": 419.62
+  },
+  {
+   "date": "30/09/2026",
+   "day": 30,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA B2B PETIT FORESTIER LOCATION ECH/300926 ID EMETTEUR/FR91ZZZ343595 MDT/PFLO-CL6141924-1 REF/3100059215",
+   "debit": 264.0
+  },
+  {
+   "date": "30/09/2026",
+   "day": 30,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA CHRONOFRESH CHRONOFRESH ECH/300926 ID EMETTEUR/FR29ZZZ611849 MDT/00A33707450 REF/S03774713/2026-09-30 LIB/CONTRAT 33707450NO 25346343",
+   "debit": 258.06
+  },
+  {
+   "date": "30/09/2026",
+   "day": 30,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA STEF INTERNATIONAL ECH/300926 ID EMETTEUR/FR84ZZZ81654D MDT/++0E0393C1780020240813113836 REF/4000000909 LIB/INV/E3626FC030219 31.8.2026INV/E3626FC030220 31.8.2026",
+   "debit": 494.02
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 280926 CERTAS ESSOF243 LE PERREUX SU   CARTE   4974XXXXXXXX5607",
+   "debit": 76.9
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 280926 E.LECLERC       BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 72.15
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA EDF ECH/290926 ID EMETTEUR/FR47EDF001007 MDT/MA970001710298 REF/Z005613109011 99285 2   FELIX   992 LIB/K FACTORY                REF EDF:5613109011 RUM:MA970001710298 E 2026-09-29",
+   "debit": 198.67
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ECOLISE - F2021-0000627 /BEN ECOLISE /REFDO ECOLISE /REF K FACT - ECOLISE - F2021-0000627",
+   "debit": 2937.18
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - MANDAT ARNOULD - SEPT 26 /BEN CAMILLE ARNOULD /REFDO MANDAT /REF K FACT - MANDAT ARNOULD - SEPT 26",
+   "debit": 24.74
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - MANDAT PACAU - SEPT 26 /BEN ANTHONY PACAU /REFDO MANDAT /REF K FACT - MANDAT PACAU - SEPT 26",
+   "debit": 21.79
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - SEPT 26 /BEN GILLIANE COROLLER /REFDO SALAIRE /REF K FACT - SALAIRE - SEPT 26",
+   "debit": 2020.72
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - SEPT 26 /BEN LEA SMITH /REFDO SALAIRE /REF K FACT - SALAIRE - SEPT 26",
+   "debit": 479.43
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - SEPT 26 /BEN M LOPES BASTIEN /REFDO SALAIRE /REF K FACT - SALAIRE - SEPT 26",
+   "debit": 426.21
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - SEPT 26 /BEN M LUDOVIC ARNOULD /REFDO SALAIRE /REF K FACT - SALAIRE - SEPT 26",
+   "debit": 1411.74
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - SEPT 26 /BEN MAHDIA FOUSSENI /REFDO - /REF K FACT - SALAIRE - SEPT 26",
+   "debit": 1651.51
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - SEPT 26 /BEN MEHDI HADI AISSA /REFDO SALAIRE /REF K FACT - SALAIRE - SEPT 26",
+   "debit": 1350.11
+  },
+  {
+   "date": "29/09/2026",
+   "day": 29,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE - SEPT 26 /BEN MME BOUCHER-BRUNET LILY /REFDO SALAIRE /REF K FACT - SALAIRE - SEPT 26",
+   "debit": 154.69
+  },
+  {
+   "date": "28/09/2026",
+   "day": 28,
+   "month": 9,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61829309",
+   "debit": 924.71
+  },
+  {
+   "date": "28/09/2026",
+   "day": 28,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 250926 GANDI           PARIS           CARTE   4974XXXXXXXX9665",
+   "debit": 215.57
+  },
+  {
+   "date": "25/09/2026",
+   "day": 25,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 240926 RELAIS BOBIGNY  BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 42.45
+  },
+  {
+   "date": "25/09/2026",
+   "day": 25,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA GIE AG2R REUNICA ECH/250926 ID EMETTEUR/FR78ZZZ429674 MDT/SCA700GCEE003995536X REF/A70012365430 LIB/RETRAITE - GIE AG2R REUNICA - 202608M - SIRET 88359640500026 - A70012365430",
+   "debit": 1727.07
+  },
+  {
+   "date": "25/09/2026",
+   "day": 25,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA GOCARDLESS ECH/250926 ID EMETTEUR/FR9300085966A MDT/BIUX-KPPTGGTQJ9KEF REF/D-006V4RTV4KZY LIB/REF-2FCFB05D82DC75F09F",
+   "debit": 1500.0
+  },
+  {
+   "date": "25/09/2026",
+   "day": 25,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA ORANGE SA ECH/250926 ID EMETTEUR/FR18ZZZ002305 MDT/M0059690612 REF/1B753P353 B753P3536G779E LIB/VOTRE ABONNEMENT FIBRE (FACTURE: XXXXX3536G7) - P",
+   "debit": 183.36
+  },
+  {
+   "date": "24/09/2026",
+   "day": 24,
+   "month": 9,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61768781",
+   "debit": 4527.93
+  },
+  {
+   "date": "24/09/2026",
+   "day": 24,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 230926 RELAIS BOBIGNY  BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 92.28
+  },
+  {
+   "date": "23/09/2026",
+   "day": 23,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 170926 SHOPIFY* 590749 CARTE   4974XXXXXXXX9665                IRL    63,00USD+COMMISSION : 2,49",
+   "debit": 57.46
+  },
+  {
+   "date": "23/09/2026",
+   "day": 23,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA B2B DGFIP IMPOT 0930460 ECH/230926 ID EMETTEUR/FR46ZZZ005002 MDT/NN883596405DGFIP2020001905KE78UUYN REF/320930460BY5WCHTONZK4SUTN9IQGXTXIA LIB/TLR SEPA DGFIP IMPOT-PAS-DSN-15092026-082026-88359640500026",
+   "debit": 184.0
+  },
+  {
+   "date": "21/09/2026",
+   "day": 21,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 170926 AMAZON EU SARL  PAYLI2090401/   CARTE   4974XXXXXXXX5607",
+   "debit": 108.87
+  },
+  {
+   "date": "21/09/2026",
+   "day": 21,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 180926 MONLAPIN        ASNIERES SUR    CARTE   4974XXXXXXXX9665",
+   "debit": 107.2
+  },
+  {
+   "date": "21/09/2026",
+   "day": 21,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 190926 PICCOLA ITALIA  LE PERREUX SU   CARTE   4974XXXXXXXX5607",
+   "debit": 131.0
+  },
+  {
+   "date": "21/09/2026",
+   "day": 21,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 200926 CERTAS ESSOF243 LE PERREUX SU   CARTE   4974XXXXXXXX5607",
+   "debit": 78.36
+  },
+  {
+   "date": "18/09/2026",
+   "day": 18,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 160926 IBIS BUDGET     CAVAILLON       CARTE   4974XXXXXXXX9665",
+   "debit": 76.35
+  },
+  {
+   "date": "18/09/2026",
+   "day": 18,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 170926 AMAZON PAYMENTS PARIS2441535/   CARTE   4974XXXXXXXX5607",
+   "debit": 143.56
+  },
+  {
+   "date": "18/09/2026",
+   "day": 18,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 170926 NEWREST WAGONS- CARTE   4974XXXXXXXX9665                FRA    20,20EUR",
+   "debit": 20.2
+  },
+  {
+   "date": "18/09/2026",
+   "day": 18,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 170926 TEMU            CARTE   4974XXXXXXXX5607                IRL   109,88EUR",
+   "debit": 109.88
+  },
+  {
+   "date": "17/09/2026",
+   "day": 17,
+   "month": 9,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61897694",
+   "debit": 4374.31
+  },
+  {
+   "date": "17/09/2026",
+   "day": 17,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 160926 SUMUP  *TAMM ME CARTE   4974XXXXXXXX9665                FRA    18,00EUR",
+   "debit": 18.0
+  },
+  {
+   "date": "16/09/2026",
+   "day": 16,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 150926 RELAIS GRESILLO ASNIERES SUR    CARTE   4974XXXXXXXX9665",
+   "debit": 50.0
+  },
+  {
+   "date": "16/09/2026",
+   "day": 16,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA URSSAF D ILE DE FRANCE ECH/160926 ID EMETTEUR/FR86ZZZ112534 MDT/T1125348835964050002677766650740818 REF/BQE211726258072704RCUR000074613 LIB/UR 117000001564574976    AOUT26788617793000160926",
+   "debit": 7638.0
+  },
+  {
+   "date": "15/09/2026",
+   "day": 15,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 130926 CREEM*CAKU AI   CARTE   4974XXXXXXXX9665                EST    35,88USD+COMMISSION : 1,79",
+   "debit": 32.81
+  },
+  {
+   "date": "15/09/2026",
+   "day": 15,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 140926 E.LECLERC       BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 84.33
+  },
+  {
+   "date": "15/09/2026",
+   "day": 15,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA FREE PRO ECH/150926 ID EMETTEUR/FR16ZZZ521291 MDT/JNRUMKFACTORY0000000020240909143739 REF/31050775 LIB/FACTURE FREEPRO 15/09/2026 F202609048480",
+   "debit": 23.99
+  },
+  {
+   "date": "14/09/2026",
+   "day": 14,
+   "month": 9,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 00793 61906933",
+   "debit": 872.09
+  },
+  {
+   "date": "14/09/2026",
+   "day": 14,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 110926 ESSOCOLOMBESVAL COLOM 560826/   CARTE   4974XXXXXXXX9665",
+   "debit": 40.0
+  },
+  {
+   "date": "14/09/2026",
+   "day": 14,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 110926 WASABI GRACE    VINCENNES       CARTE   4974XXXXXXXX5607",
+   "debit": 69.0
+  },
+  {
+   "date": "10/09/2026",
+   "day": 10,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 090926 CERTAS ESSOF243 LE PERREUX SU   CARTE   4974XXXXXXXX5607",
+   "debit": 75.44
+  },
+  {
+   "date": "10/09/2026",
+   "day": 10,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 090926 LMW*SNCF CONNEC PARIS LA DEFE   CARTE   4974XXXXXXXX9665",
+   "debit": 121.6
+  },
+  {
+   "date": "10/09/2026",
+   "day": 10,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 090926 SNCF-VOYAGEURS  PARIS 10        CARTE   4974XXXXXXXX9665",
+   "debit": 49.0
+  },
+  {
+   "date": "09/09/2026",
+   "day": 9,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 080926 LAPOSTE G920040 ASNIERES PPAL   CARTE   4974XXXXXXXX9665",
+   "debit": 3.1
+  },
+  {
+   "date": "09/09/2026",
+   "day": 9,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 080926 RELAIS BOBIGNY  BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 96.65
+  },
+  {
+   "date": "08/09/2026",
+   "day": 8,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - IK - ARNOULD - AOUT 26 /BEN CAMILLE ARNOULD /REFDO - /REF K FACT - IK - ARNOULD - AOUT 26",
+   "debit": 640.9
+  },
+  {
+   "date": "08/09/2026",
+   "day": 8,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - IK - PACAU - AOUT 26 /BEN ANTHONY PACAU /REFDO - /REF K FACT - IK - PACAU - AOUT 26",
+   "debit": 669.41
+  },
+  {
+   "date": "08/09/2026",
+   "day": 8,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - REMB - ARN - RI93 SEPT 26 /BEN CAMILLE ARNOULD /REFDO - /REF K FACT - REMB - ARN - RI93 SEPT 26",
+   "debit": 208.33
+  },
+  {
+   "date": "08/09/2026",
+   "day": 8,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - REMB PAC - RI / BPI SEPT26 /BEN ANTHONY PACAU /REFDO - /REF K FACT - REMB PAC - RI / BPI SEPT26",
+   "debit": 458.33
+  },
+  {
+   "date": "07/09/2026",
+   "day": 7,
+   "month": 9,
+   "year": 2026,
+   "libelle": "CHEQUE 4769323",
+   "debit": 1737.12
+  },
+  {
+   "date": "07/09/2026",
+   "day": 7,
+   "month": 9,
+   "year": 2026,
+   "libelle": "CHEQUE 4769324",
+   "debit": 2081.92
+  },
+  {
+   "date": "07/09/2026",
+   "day": 7,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 040926 BECHU           PARIS 16        CARTE   4974XXXXXXXX9665",
+   "debit": 9.3
+  },
+  {
+   "date": "07/09/2026",
+   "day": 7,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 040926 INDIGO          PARIS0751610/   CARTE   4974XXXXXXXX5607",
+   "debit": 32.4
+  },
+  {
+   "date": "07/09/2026",
+   "day": 7,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 040926 INDIGO 751601   PARIS0751601/   CARTE   4974XXXXXXXX9665",
+   "debit": 33.75
+  },
+  {
+   "date": "07/09/2026",
+   "day": 7,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA AXA ECH/070926 ID EMETTEUR/FR14ZZZ391832 MDT/00AX000000000015455728 REF/I0000988365846 LIB/I0000988365846-CONTRAT0000010699579604",
+   "debit": 459.82
+  },
+  {
+   "date": "07/09/2026",
+   "day": 7,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA KEREIS FRANCE ECH/070926 ID EMETTEUR/FR57ZZZ850159 MDT/M0000000000000000000000000009790687 REF/XXXXXXXXX0000010539860022246949 LIB/.",
+   "debit": 12.09
+  },
+  {
+   "date": "07/09/2026",
+   "day": 7,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA KEREIS FRANCE ECH/070926 ID EMETTEUR/FR57ZZZ850159 MDT/M0000000000000000000000000009790739 REF/XXXXXXXXX0000010539900022246985 LIB/.",
+   "debit": 8.12
+  },
+  {
+   "date": "07/09/2026",
+   "day": 7,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - IN EXTENSO - 26-07-2350 /BEN SELAS IN EXTENSO AVOCATS PARISILE-DE-FRANCE /REFDO K FACT - IN EXT 260907172716301 /REF ZZ1L55D1VKNMZ3Q0W",
+   "debit": 1575.9
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 030926 SARL CHAJA      PARIS           CARTE   4974XXXXXXXX5607",
+   "debit": 16.6
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 030926 STATTELPAYBYPHO PARIS           CARTE   4974XXXXXXXX9665",
+   "debit": 10.75
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ALS - 2622090/UPA /BEN WESSLING /REFDO ALS /REF K FACT - ALS - 2622090/UPA",
+   "debit": 237.12
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ATGP - F260710836 /BEN ATGP /REFDO ATGP /REF K FACT - ATGP - F260710836",
+   "debit": 391.08
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BARRY - 48407336 /BEN BARRY CALLEBAUT SERVICES SA /REFDO BARRY /REF K FACT - BARRY - 48407336",
+   "debit": 5244.5
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - BROCARD - 803 735 779 /BEN SARL AGENCE BROCARD /REFDO BROCARD /REF K FACT - BROCARD - 803 735 779",
+   "debit": 1435.65
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - CARTONDUL - 31886 840 813 /BEN CARTONDUL /REFDO - /REF K FACT - CARTONDUL - 31886 840 813",
+   "debit": 1992.0
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - DK PART - PRE2754 - PRE2826 - SAL356 /BEN DK PARTNERS /REFDO DK PARTN /REF K FACT - PRE2754 - PRE2826 - SAL356",
+   "debit": 1638.0
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ELLIPSON - 260390 /BEN S.A.R.L. ELLIPSON /REFDO ELLIPSON /REF K FACT - ELLIPSON - 260390",
+   "debit": 3480.0
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - EXP AIR - 202609861 /BEN S.A.S. EXP AIR /REFDO EXP AIR /REF K FACT - EXP AIR - 202609861",
+   "debit": 368.75
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - FLECHARD - SOLDE COMPTE /BEN FLECHARD LAITERIE DU PONT MORIN SAS /REFDO - /REF K FACT - FLECHARD - SOLDE COMPTE",
+   "debit": 10222.85
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - FPMS - 22-2026 /BEN FPMS - FABIEN PASSERAT /REFDO FPMS /REF K FACT - FPMS - 22-2026",
+   "debit": 340.0
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - HIGHCO - 20260636281 /BEN HIGHCO DATA SAS /REFDO HIGHCO /REF K FACT - HIGHCO - 20260636281",
+   "debit": 58.4
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - HIGHCO - 20260739005 /BEN HIGHCO DATA SAS /REFDO HIGHCO /REF K FACT - HIGHCO - 20260739005",
+   "debit": 138.52
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - JAMYSO - FAC00005187 /BEN JAMYSO /REFDO JAMYSO /REF K FACT - JAMYSO - FAC00005187",
+   "debit": 444.0
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - MDC - ID00052365 /BEN SAS MOULINS DE CHARS /REFDO MDC /REF K FACT - MDC - ID00052365",
+   "debit": 1245.29
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - PMO - FA261895 FA262172 /BEN SARL AB PALETTES /REFDO PMO /REF K FACT - PMO - FA261895 FA262172",
+   "debit": 847.2
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SAMADA - JUILLET 26 /BEN SNC SAMADA /REFDO SAMADA /REF K FACT - SAMADA - JUILLET 26",
+   "debit": 1033.96
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SCAPNOR - 70701254 /BEN SCAPNOR /REFDO SCAPNOR /REF K FACT - SCAPNOR - 70701254",
+   "debit": 720.0
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - STG - ORDI6070745 6071041 /BEN STG ORLY /REFDO - /REF K FACT - STG - ORDI6070745 6071041",
+   "debit": 15738.16
+  },
+  {
+   "date": "04/09/2026",
+   "day": 4,
+   "month": 9,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SUP DE PUB - 9072600455 /BEN SUP DE PUB /REFDO - /REF K FACT - SUP DE PUB - 9072600455",
+   "debit": 2000.0
+  },
+  {
+   "date": "03/09/2026",
+   "day": 3,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 020926 PBP LEVALLOIS P BOULOGNE-BILL   CARTE   4974XXXXXXXX9665",
+   "debit": 23.31
+  },
+  {
+   "date": "03/09/2026",
+   "day": 3,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 020926 TOM INVEST      ASNIERES-SUR-   CARTE   4974XXXXXXXX9665",
+   "debit": 21.9
+  },
+  {
+   "date": "01/09/2026",
+   "day": 1,
+   "month": 9,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61821161",
+   "debit": 927.43
+  },
+  {
+   "date": "01/09/2026",
+   "day": 1,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 310826 CERTAS ESSOF243 LE PERREUX SU   CARTE   4974XXXXXXXX5607",
+   "debit": 72.99
+  },
+  {
+   "date": "01/09/2026",
+   "day": 1,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 310826 RELAIS BOBIGNY  BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 48.0
+  },
+  {
+   "date": "01/09/2026",
+   "day": 1,
+   "month": 9,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 310826 STATTELPAYBYPHO PARIS           CARTE   4974XXXXXXXX9665",
+   "debit": 0.5
+  },
+  {
+   "date": "01/09/2026",
+   "day": 1,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA EPS ECH/010926 ID EMETTEUR/FR13ZZZ262161 MDT/02827330001 REF/02154-000038139 LIB/EPS  REF. 2283308 FACTURE  ECHEANCE 082026 NO S102634898",
+   "debit": 59.16
+  },
+  {
+   "date": "01/09/2026",
+   "day": 1,
+   "month": 9,
+   "year": 2026,
+   "libelle": "PRLV SEPA NATIOCREDIMURS ECH/010926 ID EMETTEUR/FR73ZZZ210447 MDT/SIEN1800144065 REF/.1A1S15213001010926EPG21Z08916 LIB/NATIOCREDIMURS          /A1S15213/.1A1S15213001010926EPG21Z08916 /SIEN1800144065                 /FLGPY783525",
+   "debit": 1456.56
+  },
+  {
+   "date": "31/08/2026",
+   "day": 31,
+   "month": 8,
+   "year": 2026,
+   "libelle": "COMMISSIONS FACTURE NUMERO 20260801089764110",
+   "debit": 33.0
+  },
+  {
+   "date": "31/08/2026",
+   "day": 31,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 280826 BOLT.EUO2608280 TALLINN         CARTE   4974XXXXXXXX9665",
+   "debit": 27.4
+  },
+  {
+   "date": "31/08/2026",
+   "day": 31,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 280826 RELAIS BOBIGNY  BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 9.6
+  },
+  {
+   "date": "31/08/2026",
+   "day": 31,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 280826 RELAIS BOBIGNY  BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 150.0
+  },
+  {
+   "date": "31/08/2026",
+   "day": 31,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA B2B PETIT FORESTIER LOCATION ECH/310826 ID EMETTEUR/FR91ZZZ343595 MDT/PFLO-CL6141924-1 REF/3100054115",
+   "debit": 1453.42
+  },
+  {
+   "date": "31/08/2026",
+   "day": 31,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA CHRONOFRESH CHRONOFRESH ECH/310826 ID EMETTEUR/FR29ZZZ611849 MDT/00A33707450 REF/S03742219/2026-08-31 LIB/CONTRAT 33707450NO 50079120 25342920 25342921",
+   "debit": 392.6
+  },
+  {
+   "date": "31/08/2026",
+   "day": 31,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA EDF ECH/310826 ID EMETTEUR/FR47EDF001007 MDT/MA970001710298 REF/Z005613109011 99285 2   FELIX   992 LIB/K FACTORY                REF EDF:5613109011 RUM:MA970001710298 E 2026-08-31",
+   "debit": 511.7
+  },
+  {
+   "date": "31/08/2026",
+   "day": 31,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA STEF INTERNATIONAL ECH/310826 ID EMETTEUR/FR84ZZZ81654D MDT/++0E0393C1780020240813113836 REF/1400010013 LIB/INV/E3626FC029384 31.7.2026",
+   "debit": 257.54
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 270826 KFC BOBIGNY     BOBIG1303020/   CARTE   4974XXXXXXXX9665",
+   "debit": 31.65
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 270826 SUPER U         SARZEAU         CARTE   4974XXXXXXXX5607",
+   "debit": 51.28
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ARNOULD AE - AOUT 26 /BEN CAMILLE ARNOULD /REFDO - /REF K FACT - ARNOULD AE - AOUT 26",
+   "debit": 3000.0
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - AVANCE DE FRAIS - HERTZ - MEHDI HADI /BEN MEHDI HADI AISSA /REFDO - /REF K FACT - AVANC - HERTZ - MEHDI HADI",
+   "debit": 190.44
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - ECOLISE - JUILLET 26 /BEN ECOLISE /REFDO - /REF K FACT - ECOLISE - JUILLET 26",
+   "debit": 2965.32
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - MANDAT - ARNOULD - AOUT 26 /BEN CAMILLE ARNOULD /REFDO - /REF K FACT - MANDAT - ARNOULD - AOUT 26",
+   "debit": 24.74
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - MANDAT - PACAU - AOUT 26 /BEN ANTHONY PACAU /REFDO - /REF K FACT - MANDAT - PACAU - AOUT 26",
+   "debit": 24.74
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - SALAIRE AOUT 26 /BEN MEHDI HADI AISSA /REFDO - /REF K FACT - SALAIRE AOUT 26",
+   "debit": 1350.11
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - PACAU AE - AOUT 26 /BEN ANTHONY PACAU /REFDO K FACT - PACAU  260828172121220 /REF ZZ1L31CUWA9W666FL",
+   "debit": 3000.0
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - SALAIRE AOUT 26 /BEN GILLIANE COROLLER /REFDO K FACT - SALAIR 260828171430988 /REF ZZ1L31BUHBCSLLWX5",
+   "debit": 2030.42
+  },
+  {
+   "date": "28/08/2026",
+   "day": 28,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - SALAIRE AOUT 26 /BEN MAHDIA FOUSSENI /REFDO K FACT - SALAIR 260828171304333 /REF ZZ1L31BLU8URMOEBD",
+   "debit": 1672.7
+  },
+  {
+   "date": "27/08/2026",
+   "day": 27,
+   "month": 8,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61829309",
+   "debit": 924.71
+  },
+  {
+   "date": "26/08/2026",
+   "day": 26,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 180826 SANEF 1808-2408 SENLIS          CARTE   4974XXXXXXXX7504",
+   "debit": 19.5
+  },
+  {
+   "date": "26/08/2026",
+   "day": 26,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 180826 SANEF 1808-2408 SENLIS          CARTE   4974XXXXXXXX7504",
+   "debit": 19.5
+  },
+  {
+   "date": "26/08/2026",
+   "day": 26,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA UNIVAR SOLUTIONS SAS ECH/260826 ID EMETTEUR/FR96ZZZ895FC0 MDT/20083658 REF/4070407023007497572026 LIB//INV/0114521331 24.7.2026",
+   "debit": 701.58
+  },
+  {
+   "date": "25/08/2026",
+   "day": 25,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 240826 E.LECLERC       BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 56.05
+  },
+  {
+   "date": "25/08/2026",
+   "day": 25,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA B2B DGFIP IMPOT 0930460 ECH/250826 ID EMETTEUR/FR46ZZZ005002 MDT/NN883596405DGFIP2020001905KE78UUYN REF/320930460FXJXFT0HALVJ8SLR9913OKDO4 LIB/TLR SEPA DGFIP IMPOT-PAS-DSN-17082026-072026-88359640500026",
+   "debit": 169.0
+  },
+  {
+   "date": "25/08/2026",
+   "day": 25,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA GIE AG2R REUNICA ECH/250826 ID EMETTEUR/FR78ZZZ429674 MDT/SCA700GCEE003995536X REF/A70010706381 LIB/RETRAITE - GIE AG2R REUNICA - 202607M - SIRET 88359640500026 - A70010706381",
+   "debit": 1210.62
+  },
+  {
+   "date": "25/08/2026",
+   "day": 25,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA ORANGE SA ECH/250826 ID EMETTEUR/FR18ZZZ002305 MDT/M0059690612 REF/1B753P353 B753P3536F979E LIB/VOTRE ABONNEMENT FIBRE (FACTURE: XXXXX3536F9) - P",
+   "debit": 184.74
+  },
+  {
+   "date": "24/08/2026",
+   "day": 24,
+   "month": 8,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61768781",
+   "debit": 4527.93
+  },
+  {
+   "date": "24/08/2026",
+   "day": 24,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 200826 INTERMARCHE DAC ARZON           CARTE   4974XXXXXXXX5607",
+   "debit": 65.66
+  },
+  {
+   "date": "24/08/2026",
+   "day": 24,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 230826 LE MANOIR DE KE SARZEAU         CARTE   4974XXXXXXXX5607",
+   "debit": 120.0
+  },
+  {
+   "date": "21/08/2026",
+   "day": 21,
+   "month": 8,
+   "year": 2026,
+   "libelle": "CHEQUE 4769319",
+   "debit": 420.0
+  },
+  {
+   "date": "21/08/2026",
+   "day": 21,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 200826 CERTAS ESSOF228 LE BLANC MESN   CARTE   4974XXXXXXXX7504",
+   "debit": 78.21
+  },
+  {
+   "date": "20/08/2026",
+   "day": 20,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 180826 SHOPIFY* 575606 CARTE   4974XXXXXXXX9665                IRL    63,00USD+COMMISSION : 2,48",
+   "debit": 56.99
+  },
+  {
+   "date": "20/08/2026",
+   "day": 20,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 190826 RELAIS TRESSES  TRESSES         CARTE   4974XXXXXXXX9665",
+   "debit": 79.0
+  },
+  {
+   "date": "19/08/2026",
+   "day": 19,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 180826 KOMPTOIR DES AM SAINT JEAN DE   CARTE   4974XXXXXXXX9665",
+   "debit": 85.0
+  },
+  {
+   "date": "19/08/2026",
+   "day": 19,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 180826 MARIE BLACHERE  AIRE SUR LA L   CARTE   4974XXXXXXXX7504",
+   "debit": 3.7
+  },
+  {
+   "date": "19/08/2026",
+   "day": 19,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 180826 MARIE BLACHERE  AIRE SUR LA L   CARTE   4974XXXXXXXX7504",
+   "debit": 3.7
+  },
+  {
+   "date": "18/08/2026",
+   "day": 18,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA URSSAF D ILE DE FRANCE ECH/180826 ID EMETTEUR/FR86ZZZ112534 MDT/T1125348835964050002677766650740818 REF/BQE211726229072606RCUR000029469 LIB/UR 117000001564574976    JUIL26788617793000180826",
+   "debit": 6478.0
+  },
+  {
+   "date": "17/08/2026",
+   "day": 17,
+   "month": 8,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61897694",
+   "debit": 4374.31
+  },
+  {
+   "date": "17/08/2026",
+   "day": 17,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 130826 CREEM*CAKU AI   CARTE   4974XXXXXXXX9665                EST    35,88USD+COMMISSION : 1,80",
+   "debit": 32.95
+  },
+  {
+   "date": "17/08/2026",
+   "day": 17,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 140826 HERTZ HORIZON   TRAPPES         CARTE   4974XXXXXXXX9665",
+   "debit": 39.0
+  },
+  {
+   "date": "17/08/2026",
+   "day": 17,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 140826 SUPER U         ARZON           CARTE   4974XXXXXXXX5607",
+   "debit": 75.52
+  },
+  {
+   "date": "17/08/2026",
+   "day": 17,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 150826 RELAIS DE LA CO CHAUFOUR LES    CARTE   4974XXXXXXXX9665",
+   "debit": 42.0
+  },
+  {
+   "date": "17/08/2026",
+   "day": 17,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 150826 SAPN            ISSY LES MOUL   CARTE   4974XXXXXXXX9665",
+   "debit": 9.6
+  },
+  {
+   "date": "14/08/2026",
+   "day": 14,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 130826 TRAQFOOD MANAGE 00 ASNIERES-S   CARTE   4974XXXXXXXX5607",
+   "debit": 45.74
+  },
+  {
+   "date": "14/08/2026",
+   "day": 14,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA FREE PRO ECH/140826 ID EMETTEUR/FR16ZZZ521291 MDT/JNRUMKFACTORY0000000020240909143739 REF/29751730 LIB/FACTURE FREEPRO 17/08/2026 F202608049125",
+   "debit": 23.99
+  },
+  {
+   "date": "13/08/2026",
+   "day": 13,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 100826 RELAIS MORAINVI MORAINVILLIER   CARTE   4974XXXXXXXX9665",
+   "debit": 43.0
+  },
+  {
+   "date": "12/08/2026",
+   "day": 12,
+   "month": 8,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 00793 61906933",
+   "debit": 872.09
+  },
+  {
+   "date": "11/08/2026",
+   "day": 11,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 100826 BEL HOTEL OLERO CARTE   4974XXXXXXXX5607                FRA   132,00EUR",
+   "debit": 132.0
+  },
+  {
+   "date": "11/08/2026",
+   "day": 11,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 100826 E.LECLERC       BOBIGNY CEDEX   CARTE   4974XXXXXXXX7504",
+   "debit": 2.33
+  },
+  {
+   "date": "10/08/2026",
+   "day": 10,
+   "month": 8,
+   "year": 2026,
+   "libelle": "CHEQUE 4769320",
+   "debit": 2049.5
+  },
+  {
+   "date": "10/08/2026",
+   "day": 10,
+   "month": 8,
+   "year": 2026,
+   "libelle": "CHEQUE 4769321",
+   "debit": 501.15
+  },
+  {
+   "date": "10/08/2026",
+   "day": 10,
+   "month": 8,
+   "year": 2026,
+   "libelle": "CHEQUE 4769322",
+   "debit": 646.03
+  },
+  {
+   "date": "10/08/2026",
+   "day": 10,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 070826 BOLT.EUO2608071 TALLINN         CARTE   4974XXXXXXXX5607",
+   "debit": 31.9
+  },
+  {
+   "date": "10/08/2026",
+   "day": 10,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 090826 UEP*DAC VL SUPE ARVERT          CARTE   4974XXXXXXXX5607",
+   "debit": 73.68
+  },
+  {
+   "date": "07/08/2026",
+   "day": 7,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 060826 METRO FRANCE    BOBIGNY         CARTE   4974XXXXXXXX5607",
+   "debit": 54.14
+  },
+  {
+   "date": "07/08/2026",
+   "day": 7,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 060826 RELAIS LIMOURS  JANVRY          CARTE   4974XXXXXXXX5607",
+   "debit": 46.73
+  },
+  {
+   "date": "06/08/2026",
+   "day": 6,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 050826 METRO FRANCE    BOBIGNY         CARTE   4974XXXXXXXX5607",
+   "debit": 189.71
+  },
+  {
+   "date": "06/08/2026",
+   "day": 6,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA EMIS /MOTIF K FACT - REMB - CC - ARN (RI SSD) /BEN CAMILLE ARNOULD /REFDO - /REF K FACT - REMB - CC - ARN (RI SSD)",
+   "debit": 208.33
+  },
+  {
+   "date": "06/08/2026",
+   "day": 6,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - REMB - CC - PACAU (RI SSD) /BEN ANTHONY PACAU /REFDO K FACT - REMB - 260806114604251 /REF ZZ1KYCOP8AIVDP0TQ",
+   "debit": 208.33
+  },
+  {
+   "date": "06/08/2026",
+   "day": 6,
+   "month": 8,
+   "year": 2026,
+   "libelle": "VIR SEPA INSTANT EMIS /MOTIF K FACT - REMB - CC - PACAU - RI IDF /BEN ANTHONY PACAU /REFDO K FACT - REMB - 260806114827911 /REF ZZ1KYCP3DO1OI7A5O",
+   "debit": 250.0
+  },
+  {
+   "date": "05/08/2026",
+   "day": 5,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 040826 RELAIS DES MARE NOGENT SUR MA   CARTE   4974XXXXXXXX5607",
+   "debit": 69.57
+  },
+  {
+   "date": "05/08/2026",
+   "day": 5,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA AXA ECH/050826 ID EMETTEUR/FR14ZZZ391832 MDT/00AX000000000015455728 REF/I0000980185943 LIB/I0000980185943-CONTRAT0000010699579604",
+   "debit": 459.82
+  },
+  {
+   "date": "05/08/2026",
+   "day": 5,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA KEREIS FRANCE ECH/050826 ID EMETTEUR/FR57ZZZ850159 MDT/M0000000000000000000000000009790687 REF/XXXXXXXXX0000010539860021841378 LIB/.",
+   "debit": 12.09
+  },
+  {
+   "date": "05/08/2026",
+   "day": 5,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA KEREIS FRANCE ECH/050826 ID EMETTEUR/FR57ZZZ850159 MDT/M0000000000000000000000000009790739 REF/XXXXXXXXX0000010539900021841420 LIB/.",
+   "debit": 8.12
+  },
+  {
+   "date": "04/08/2026",
+   "day": 4,
+   "month": 8,
+   "year": 2026,
+   "libelle": "COMMISSIONS FACTURE NUMERO 20260701080196489",
+   "debit": 33.0
+  },
+  {
+   "date": "04/08/2026",
+   "day": 4,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 010826 BOLT.EUO2608011 TALLINN         CARTE   4974XXXXXXXX9665",
+   "debit": 33.6
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "ECHEANCE PRET 02586 61821161",
+   "debit": 927.43
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 010826 SAS MALPI       PUTEAUX         CARTE   4974XXXXXXXX9665",
+   "debit": 140.0
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 310726 DOMINO S PIZZA  CORMEILLE EN    CARTE   4974XXXXXXXX5607",
+   "debit": 42.0
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 310726 E.LECLERC       BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 23.85
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 310726 GANDI           PARIS           CARTE   4974XXXXXXXX9665",
+   "debit": 71.86
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 310726 LAPOSTE L920040 ASNIERES PAL    CARTE   4974XXXXXXXX9665",
+   "debit": 10.8
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 310726 METRO FRANCE    BOBIGNY         CARTE   4974XXXXXXXX7504",
+   "debit": 80.87
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "FACTURE CARTE DU 310726 RELAIS BOBIGNY  BOBIGNY         CARTE   4974XXXXXXXX9665",
+   "debit": 74.03
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA EPS ECH/030826 ID EMETTEUR/FR13ZZZ262161 MDT/02827330001 REF/02133-000024174 LIB/EPS  REF. 2283308 FACTURE  ECHEANCE 072026 NO S102634897",
+   "debit": 59.16
+  },
+  {
+   "date": "03/08/2026",
+   "day": 3,
+   "month": 8,
+   "year": 2026,
+   "libelle": "PRLV SEPA NATIOCREDIMURS ECH/030826 ID EMETTEUR/FR73ZZZ210447 MDT/SIEN1800144065 REF/.1A1S15213001030826EPG15Z85996 LIB/NATIOCREDIMURS          /A1S15213/.1A1S15213001030826EPG15Z85996 /SIEN1800144065                 /FLGPY611476",
+   "debit": 1456.56
+  }
+ ]
+}
