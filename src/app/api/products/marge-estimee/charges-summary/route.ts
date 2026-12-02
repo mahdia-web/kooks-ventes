@@ -91,8 +91,11 @@ export async function GET(req: NextRequest) {
     // === SALAIRES: lignes réelles du/des mois sélectionné(s) + complément mois manquants ===
     const nbMonths = nbMoisPeriode(start, end);
 
-    // Salaires réels de la période (déjà filtrés marginCharges ci-dessus)
-    const salairesPeriode = marginCharges.filter(c => isSalairesCat(c.category));
+    // Salaires réels de la période: on prend TOUTES les lignes salaires (incluses
+    // ET exclues via excludedFromMargin) pour pouvoir afficher les lignes retirées
+    // en barré. marginCharges (ci-dessus) ne contient que les incluses, donc on
+    // repart de `charges` non filtré.
+    const salairesPeriode = charges.filter(c => isSalairesCat(c.category));
 
     // Regroupe par bénéficiaire (vendor) pour l'affichage d'une ligne par personne.
     // Si un bénéficiaire a plusieurs versements dans la période (ex: 2 mois), on
