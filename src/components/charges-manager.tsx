@@ -29,6 +29,7 @@ interface SalaireLine {
   vatRate: number | null;
   allocationMethod: string;
   excludedFromMargin: boolean;
+  isBase?: boolean; // true = ligne de complément (mois à venir, non éditable)
 }
 
 interface ChargesManagerProps {
@@ -174,14 +175,12 @@ export function ChargesManager({ startDate, endDate, onReclassified }: ChargesMa
   const totalIndirect = indirectCharges.reduce((s, c) => s + c.amountTTC, 0);
   const total = totalDirect + totalIndirect;
 
-  // Totaux salaires. Les montants des lignes sont la BASE MENSUELLE ; on projette
-  // le total sur la période (× nbMois) pour refléter ce qui est réellement alloué.
-  const salairesBaseTotal = salaireLines.reduce((s, l) => s + l.amountTTC, 0);
-  const salairesBaseIncluded = salaireLines.filter(l => !l.excludedFromMargin).reduce((s, l) => s + l.amountTTC, 0);
-  const salairesBaseExcluded = salairesBaseTotal - salairesBaseIncluded;
-  const salairesTotal = salairesBaseTotal * salairesMoisCount;
-  const salairesIncluded = salairesBaseIncluded * salairesMoisCount;
-  const salairesExcluded = salairesBaseExcluded * salairesMoisCount;
+  // Totaux salaires. Les montants des lignes sont déjà le TOTAL RÉEL sur la
+  // période (somme des versements du mois sélectionné + complément mois à venir).
+  // Aucune projection × nbMois à faire ici: c'est la somme directe des lignes.
+  const salairesTotal = salaireLines.reduce((s, l) => s + l.amountTTC, 0);
+  const salairesIncluded = salaireLines.filter(l => !l.excludedFromMargin).reduce((s, l) => s + l.amountTTC, 0);
+  const salairesExcluded = salairesTotal - salairesIncluded;
 
   return (
     <div className="border border-border rounded-lg bg-card p-3 space-y-3">
@@ -206,18 +205,19 @@ export function ChargesManager({ startDate, endDate, onReclassified }: ChargesMa
             <div>
               <h5 className="text-xs font-semibold text-violet-700">Salaires — affectation individuelle</h5>
               <p className="text-[11px] text-muted-foreground">
-                Coche une ligne pour l'<span className="font-medium text-foreground">affecter</span> à la marge, décoche pour la{' '}
-                <span className="font-medium text-foreground">retirer</span>. Clique sur le montant pour le modifier. La marge HS/AS se recalcule automatiquement.
+                Salaires <span className="font-medium text-foreground">réels du mois sélectionné</span>. Coche une ligne pour l'affecter à la marge, décoche pour la retirer.
+                Clique sur le montant pour le modifier. La marge HS/AS se recalcule automatiquement.
+                {salairesMoisCount > 1 && <> Les lignes cumulent les versements sur les {salairesMoisCount} mois.</>}
               </p>
             </div>
             <div className="text-right text-[11px]">
               {salairesMoisCount > 1 && (
                 <div className="text-muted-foreground">
-                  Base mensuelle : <span className="font-medium text-foreground">{formatEuro(salairesBaseTotal)}</span>
+                  Période : <span className="font-medium text-foreground">{salairesMoisCount} mois</span>
                 </div>
               )}
               <div className="text-muted-foreground">
-                Total{salairesMoisCount > 1 ? <span className="font-medium text-violet-700"> × {salairesMoisCount} mois</span> : null} :{' '}
+                Total :{' '}
                 <span className="font-medium text-foreground">{formatEuro(salairesTotal)}</span>
               </div>
               <div className="text-emerald-600">
@@ -234,38 +234,44 @@ export function ChargesManager({ startDate, endDate, onReclassified }: ChargesMa
             {salaireLines.map(l => {
               const isEditingThis = editing?.id === l.id;
               const isSavingThis = savingId === l.id;
+              const isBase = l.isBase; // ligne de complément (mois à venir): non éditable, non togglable
               return (
                 <div
                   key={l.id}
                   className={`flex items-center gap-2 p-1.5 rounded-md border text-xs ${
-                    l.excludedFromMargin
-                      ? 'border-muted bg-muted/30 opacity-60'
-                      : 'border-violet-200 bg-card'
+                    isBase
+                      ? 'border-amber-200 bg-amber-50/40'
+                      : l.excludedFromMargin
+                        ? 'border-muted bg-muted/30 opacity-60'
+                        : 'border-violet-200 bg-card'
                   }`}
                 >
-                  {/* Toggle d'affectation (checkbox) */}
+                  {/* Toggle d'affectation (checkbox) — désactivé pour la ligne base */}
                   <input
                     type="checkbox"
                     checked={!l.excludedFromMargin}
                     onChange={() => toggleSalaire(l.id, l.excludedFromMargin)}
-                    disabled={isSavingThis}
-                    title={l.excludedFromMargin ? 'Réaffecter ce salaire à la marge' : 'Retirer ce salaire de la marge'}
-                    className="h-3.5 w-3.5 accent-violet-600 cursor-pointer"
+                    disabled={isSavingThis || isBase}
+                    title={isBase ? 'Estimation (mois à venir)' : l.excludedFromMargin ? 'Réaffecter ce salaire à la marge' : 'Retirer ce salaire de la marge'}
+                    className="h-3.5 w-3.5 accent-violet-600 cursor-pointer disabled:cursor-not-allowed"
                   />
                   {/* Libellé + date */}
                   <div className="flex-1 min-w-0">
                     <div className="font-medium truncate" title={l.subLabel || l.vendor || l.category}>
                       {l.subLabel || l.vendor || l.category}
-                      {l.vendor && l.subLabel && <span className="text-muted-foreground font-normal"> — {l.vendor}</span>}
+                      {l.vendor && l.subLabel && !isBase && <span className="text-muted-foreground font-normal"> — {l.vendor}</span>}
+                      {isBase && <span className="text-amber-700 font-normal ml-1">(estimé)</span>}
                     </div>
                     <div className="text-[10px] text-muted-foreground">
-                      {new Date(l.date).toLocaleDateString('fr-FR')}
-                      {l.vatRate != null && ` • TVA ${(l.vatRate * 100).toFixed(0)}%`}
+                      {isBase
+                        ? `Base mensuelle × ${salairesMoisCount > 1 ? 'mois manquants' : '1 mois'}`
+                        : new Date(l.date).toLocaleDateString('fr-FR')}
+                      {!isBase && l.vatRate != null && ` • TVA ${(l.vatRate * 100).toFixed(0)}%`}
                       {l.excludedFromMargin && <span className="ml-1 text-muted-foreground/70">(retiré de la marge)</span>}
                     </div>
                   </div>
-                  {/* Montant TTC éditable */}
-                  {isEditingThis ? (
+                  {/* Montant TTC éditable — non éditable pour la ligne base */}
+                  {isEditingThis && !isBase ? (
                     <div className="flex items-center gap-1">
                       <input
                         type="text"
@@ -300,16 +306,14 @@ export function ChargesManager({ startDate, endDate, onReclassified }: ChargesMa
                       </Button>
                     </div>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => setEditing({ id: l.id, value: String(l.amountTTC.toFixed(2)) })}
-                      disabled={isSavingThis}
-                      className="flex items-center gap-1 px-1.5 py-0.5 rounded hover:bg-violet-100 font-mono text-xs"
-                      title="Modifier le montant TTC"
+                    <div
+                      className={`flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-xs ${isBase ? 'text-amber-700' : ''} ${!isBase ? 'hover:bg-violet-100 cursor-pointer' : 'cursor-default'}`}
+                      onClick={() => !isBase && setEditing({ id: l.id, value: String(l.amountTTC.toFixed(2)) })}
+                      title={isBase ? 'Estimation (non modifiable)' : 'Modifier le montant TTC'}
                     >
                       {formatEuro(l.amountTTC)}
-                      <Pencil className="h-3 w-3 text-muted-foreground" />
-                    </button>
+                      {!isBase && <Pencil className="h-3 w-3 text-muted-foreground" />}
+                    </div>
                   )}
                 </div>
               );

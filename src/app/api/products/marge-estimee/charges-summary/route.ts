@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { getSalairesBase, nbMoisPeriode } from '@/lib/salaires-base';
+import { getSalairesBase, isSalairesCat, nbMoisPeriode } from '@/lib/salaires-base';
 
 // Les totaux salaires (affectés/retirés) changent au toggle : ne jamais cacher.
 export const dynamic = 'force-dynamic';
@@ -14,6 +14,14 @@ export const revalidate = 0;
  *
  * Utilisé par la grille tarifaire pour permettre à l'utilisateur de reclasser
  * une catégorie en DIRECT/INDIRECT et déclencher un recalcul de la marge.
+ *
+ * SALAIRES: on affiche les salaires RÉELS du/des mois sélectionné(s), regroupés
+ * par bénéficiaire (vendor), avec le flag excludedFromMargin de chaque ligne.
+ * Si un mois de la période n'a pas encore de salaire importé (mois futur ou non
+ * soldé), on complète avec la base mensuelle (dernier montant connu) pour ce
+ * mois manquant — afin que l'aperçu ne tombe pas à 0 sur un mois pas encore payé.
+ * La projection × nbMois ne s'applique PLUS à une base figée: le total affiché
+ * est la somme réelle des lignes du mois sélectionné (+ complément mois manquants).
  */
 export async function GET(req: NextRequest) {
   try {
@@ -41,9 +49,15 @@ export async function GET(req: NextRequest) {
       },
     });
 
-    // Agrège par catégorie
+    // Ne conserve que les charges de marge (excludedFromMargin=false). Les
+    // opérations bancaires de suivi (règlements fournisseurs) sont exclues pour
+    // ne pas gonfler les totaux par catégorie (elles doublonnent avec K FACTORY).
+    const marginCharges = charges.filter(c => !c.excludedFromMargin);
+
+    // Agrège par catégorie (hors salaires — gérés séparément ci-dessous)
     const byCat = new Map<string, { amountTTC: number; amountHT: number; count: number; direct: number; indirect: number; proportional: number; enseignes: Set<string> }>();
-    for (const c of charges) {
+    for (const c of marginCharges) {
+      if (isSalairesCat(c.category)) continue; // salaires traités à part
       const cat = c.category || '(sans catégorie)';
       const cur = byCat.get(cat) ?? { amountTTC: 0, amountHT: 0, count: 0, direct: 0, indirect: 0, proportional: 0, enseignes: new Set<string>() };
       cur.amountTTC += c.amountTTC;
@@ -74,43 +88,116 @@ export async function GET(req: NextRequest) {
       };
     }).sort((a, b) => b.amountTTC - a.amountTTC);
 
-    // Lignes de salaires individuelles (pour toggle + édition dans l'UI).
-    // IMPORTANT : les salaires sont une BASE MENSUELLE récurrente (saisie une fois,
-    // ex: base d'octobre). On ne filtre PAS par date — on récupère la base de
-    // référence et on la projette sur chaque mois de la période (× nbMois).
-    // Le flag excludedFromMargin et le montant sont portés par la base →
-    // persistants sur tous les mois (changer de mois ne fait pas disparaître
-    // l'affectation, et une période multi-mois multiplie la base).
-    const salaireLines = await getSalairesBase();
+    // === SALAIRES: lignes réelles du/des mois sélectionné(s) + complément mois manquants ===
     const nbMonths = nbMoisPeriode(start, end);
 
-    // Base mensuelle (hors projection) — pour l'affichage et l'édition.
-    const salairesBaseIncludedTTC = salaireLines
+    // Salaires réels de la période (déjà filtrés marginCharges ci-dessus)
+    const salairesPeriode = marginCharges.filter(c => isSalairesCat(c.category));
+
+    // Regroupe par bénéficiaire (vendor) pour l'affichage d'une ligne par personne.
+    // Si un bénéficiaire a plusieurs versements dans la période (ex: 2 mois), on
+    // les somme sur sa ligne. Le flag excludedFromMargin vient de la ligne la
+    // plus récente du bénéficiaire (cohérent avec getSalairesBase).
+    type SalaireLine = {
+      id: string;
+      category: string;
+      subLabel: string | null;
+      vendor: string | null;
+      date: string;
+      amountTTC: number;
+      amountHT: number;
+      excludedFromMargin: boolean;
+      isBase: boolean; // true si ligne de complément (mois manquant), false si réelle
+      nbMoisReels: number; // nb de mois réellement couverts par cette ligne
+    };
+    const salaireMap = new Map<string, SalaireLine>();
+    for (const c of salairesPeriode) {
+      const key = ((c.vendor ?? '').trim()) || (c.subLabel ?? c.category);
+      const cur = salaireMap.get(key);
+      if (cur) {
+        cur.amountTTC += c.amountTTC;
+        cur.amountHT += c.amountHT;
+        cur.nbMoisReels += 1;
+        // excludedFromMargin = ligne la plus récente
+        if (c.date.getTime() > new Date(cur.date).getTime()) {
+          cur.excludedFromMargin = c.excludedFromMargin;
+          cur.date = c.date.toISOString();
+        }
+      } else {
+        salaireMap.set(key, {
+          id: c.id,
+          category: c.category,
+          subLabel: c.subLabel,
+          vendor: c.vendor,
+          date: c.date.toISOString(),
+          amountTTC: c.amountTTC,
+          amountHT: c.amountHT,
+          excludedFromMargin: c.excludedFromMargin,
+          isBase: false,
+          nbMoisReels: 1,
+        });
+      }
+    }
+
+    // Mois couverts par les salaires réels (pour le complément)
+    const moisAvecSalaires = new Set(
+      salairesPeriode.map(c => `${c.date.getFullYear()}-${c.date.getMonth() + 1}`)
+    );
+    const moisManquants = Math.max(0, nbMonths - moisAvecSalaires.size);
+
+    // Complément: si des mois n'ont pas de salaires importés, on ajoute une ligne
+    // "Base (mois à venir)" = base mensuelle × mois manquants, pour que l'aperçu
+    // ne tombe pas à 0 sur un mois non encore soldé.
+    const salairesBase = await getSalairesBase();
+    const baseIncludedTTC = salairesBase
       .filter(s => !s.excludedFromMargin)
       .reduce((s, l) => s + l.amountTTC, 0);
-    const salairesBaseExcludedTTC = salaireLines
+    const baseExcludedTTC = salairesBase
       .filter(s => s.excludedFromMargin)
       .reduce((s, l) => s + l.amountTTC, 0);
 
-    // Totaux projetés sur la période (base mensuelle × nbMonths).
-    const salairesIncludedTTC = salairesBaseIncludedTTC * nbMonths;
-    const salairesExcludedTTC = salairesBaseExcludedTTC * nbMonths;
+    const salaireLines: SalaireLine[] = Array.from(salaireMap.values())
+      .sort((a, b) => b.amountTTC - a.amountTTC);
+
+    // Ajoute une ligne de complément si nécessaire
+    if (moisManquants > 0 && (baseIncludedTTC + baseExcludedTTC) > 0) {
+      salaireLines.push({
+        id: 'BASE_COMPLEMENT',
+        category: 'Salaires & charges sociales',
+        subLabel: moisManquants === 1 ? 'Mois à venir (base estimée)' : `${moisManquants} mois à venir (base estimée)`,
+        vendor: null,
+        date: end.toISOString(),
+        amountTTC: (baseIncludedTTC + baseExcludedTTC) * moisManquants,
+        amountHT: (baseIncludedTTC + baseExcludedTTC) * moisManquants, // approx HT=TTC pour le complément
+        excludedFromMargin: false,
+        isBase: true,
+        nbMoisReels: 0,
+      });
+    }
+
+    // Totaux = somme réelle des lignes (incluses/exclues)
+    const salairesIncludedTTC = salaireLines
+      .filter(l => !l.excludedFromMargin)
+      .reduce((s, l) => s + l.amountTTC, 0);
+    const salairesExcludedTTC = salaireLines
+      .filter(l => l.excludedFromMargin)
+      .reduce((s, l) => s + l.amountTTC, 0);
 
     return NextResponse.json({
       ok: true,
       charges: result,
       total: result.reduce((s, r) => s + r.amountTTC, 0),
-      // Détail des lignes de salaires (toggle + édition individuelle).
-      // amountTTC = base MENSUELLE ; voir salairesMoisCount pour la projection.
+      // Détail des lignes de salaires: RÉELLES du mois sélectionné (+ complément
+      // mois manquants). amountTTC = total de la ligne sur la période (pas une
+      // base mensuelle figée). Le toggle excludedFromMargin est respecté.
       salaireLines,
       salairesIncludedTTC,
       salairesExcludedTTC,
       salairesTotalTTC: salairesIncludedTTC + salairesExcludedTTC,
-      // Nombre de mois couverts par la période (pour l'affichage « × N mois »).
+      // Nombre de mois couverts par la période (affichage informatif).
       salairesMoisCount: nbMonths,
-      // Base mensuelle incluse/exclue (hors projection) pour l'UI.
-      salairesBaseIncludedTTC,
-      salairesBaseExcludedTTC,
+      // Indique si des mois manquent (pour l'affichage du complément).
+      moisManquants,
     });
   } catch (e) {
     return NextResponse.json(
