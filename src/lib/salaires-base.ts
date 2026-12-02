@@ -29,14 +29,19 @@ export interface SalaireBaseLine {
 /**
  * Charge la BASE SALARIALE MENSUELLE de référence, indépendamment de toute période.
  *
- * Les salaires sont saisis une fois (ex: base d'octobre) et représentent un
- * montant MENSUEL récurrent. On ne peut donc pas filtrer par date — sinon
- * changer de mois ferait disparaître l'affectation, et une période multi-mois
- * ne multiplierait pas la base.
+ * Les salaires sont importés mois par mois (virements bancaires réels) et peuvent
+ * évoluer (augmentations, embauches, licenciements). On ne peut donc pas filtrer
+ * par date — sinon changer de mois ferait disparaître l'affectation, et une
+ * période multi-mois ne multiplierait pas la base.
  *
  * On récupère toutes les lignes salaires, puis on conserve la plus récente par
- * `subLabel` (clé de regroupement). Le flag `excludedFromMargin` et le montant
- * sont portés par la base → persistants sur tous les mois.
+ * BÉNÉFICIAIRE (vendor) — et non par subLabel, car le subLabel contient le mois
+ * (« Salaire NOV 26 XXX ») et créerait une entrée par mois au lieu d'une base
+ * mensuelle stable par personne. Pour les charges sociales (URSSAF, AG2R, CEP),
+ * le vendor est le nom de l'organisme → on garde aussi le plus récent par organisme.
+ *
+ * Le flag `excludedFromMargin` et le montant sont portés par la base → persistants
+ * sur tous les mois. On prend le dernier montant connu = salaire/charge actuel(le).
  */
 export async function getSalairesBase(): Promise<SalaireBaseLine[]> {
   const all = await db.charge.findMany({
@@ -49,10 +54,13 @@ export async function getSalairesBase(): Promise<SalaireBaseLine[]> {
   });
   const salaires = all.filter(c => isSalairesCat(c.category));
 
-  // Conserve la ligne la plus récente par subLabel (ou category si pas de subLabel).
+  // Conserve la ligne la plus récente par BÉNÉFICIAIRE (vendor).
+  // Pour un salarié: vendor = nom du bénéficiaire (ex: "GILLIANE COROLLER").
+  // Pour une charge sociale: vendor = organisme (ex: "URSSAF", "AG2R REUNICA").
+  // Fallback sur subLabel si vendor vide (ancien format).
   const baseMap = new Map<string, typeof salaires[number]>();
   for (const c of salaires) {
-    const key = c.subLabel ?? c.category;
+    const key = ((c.vendor ?? '').trim()) || (c.subLabel ?? c.category);
     const cur = baseMap.get(key);
     if (!cur || c.date.getTime() > cur.date.getTime()) {
       baseMap.set(key, c);

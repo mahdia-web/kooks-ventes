@@ -157,31 +157,45 @@ export async function GET(req: NextRequest) {
     // 3. Charges sur la période — directes ET indirectes
     // Le Transport est TOUJOURS inclus dans les directes. Marketing/Catalogues/Imprimés au choix.
     // On calcule aussi les charges indirectes (allocationMethod !== 'DIRECT') et le total.
-    // NB: les SALAIRES ne sont PAS filtrés par date ici — ce sont des lignes de
-    // base mensuelle récurrentes (saisies une fois, ex: base d'octobre). On les
-    // retire du fetch filtré et on les réinjecte projetés sur chaque mois de la
-    // période (× nbMois) pour que changer de mois ne les fasse pas disparaître
-    // et qu'une période multi-mois multiplie bien la base.
+    // SALAIRES: logique hybride pour suivre l'évolution réelle (augmentations,
+    // licenciements) tout en évitant les trous. On utilise les salaires RÉELS de
+    // la période (virements bancaires importés) + la base mensuelle pour combler
+    // les mois sans salaires importés (période future ou mois non encore payé).
     const chargesFiltrees = await db.charge.findMany({
       where: { date: { gte: start, lte: end } },
-      select: { category: true, subLabel: true, amountTTC: true, allocationMethod: true, enseigne: true, excludedFromMargin: true },
+      select: { category: true, subLabel: true, vendor: true, year: true, month: true, amountTTC: true, allocationMethod: true, enseigne: true, excludedFromMargin: true },
     });
-    const chargesHorsSalaires = chargesFiltrees.filter(c => !isSalairesCat(c.category));
+    const marginCharges = chargesFiltrees.filter(c => !c.excludedFromMargin);
+    const chargesHorsSalaires = marginCharges.filter(c => !isSalairesCat(c.category));
+    const salairesPeriode = marginCharges.filter(c => isSalairesCat(c.category));
 
-    // Base salariale mensuelle + projection sur la période.
+    // Base salariale mensuelle (dernier montant connu par bénéficiaire).
     const salairesBase = await getSalairesBase();
     const nbMonths = nbMoisPeriode(start, end);
-    // Lignes virtuelles projetées : une entrée par ligne de base, montant × nbMois.
-    const salairesProjected = salairesBase.map(s => ({
-      category: s.category,
-      amountTTC: s.amountTTC * nbMonths,
-      allocationMethod: s.allocationMethod,
-      enseigne: s.enseigne,
-      excludedFromMargin: s.excludedFromMargin,
-    }));
+    const salairesBaseTTCMois = salairesBase
+      .filter(s => !s.excludedFromMargin)
+      .reduce((s, l) => s + l.amountTTC, 0);
+    const salairesReelsTTC = salairesPeriode.reduce((s, c) => s + c.amountTTC, 0);
+    // Mois couverts par les salaires réels.
+    const moisAvecSalaires = new Set(salairesPeriode.map(c => `${c.year}-${c.month}`)).size;
+    const moisManquants = Math.max(0, nbMonths - moisAvecSalaires);
 
-    // Charges finales = hors-salaires (filtrées par date) + salaires projetés.
-    const charges = [...chargesHorsSalaires, ...salairesProjected];
+    // Lignes virtuelles projetées pour les mois manquants (base × mois manquants).
+    const salairesProjected = moisManquants > 0 ? [{
+      category: 'Salaires & charges sociales',
+      amountTTC: salairesBaseTTCMois * moisManquants,
+      allocationMethod: 'GLOBAL',
+      enseigne: null,
+      excludedFromMargin: false,
+    }] : [];
+
+    // Charges finales = hors-salaires (filtrées par date) + salaires réels de la
+    // période + base projetée pour les mois manquants.
+    const charges = [
+      ...chargesHorsSalaires.map(c => ({ category: c.category, amountTTC: c.amountTTC, allocationMethod: c.allocationMethod, enseigne: c.enseigne, excludedFromMargin: c.excludedFromMargin })),
+      ...salairesPeriode.map(c => ({ category: c.category, amountTTC: c.amountTTC, allocationMethod: c.allocationMethod, enseigne: c.enseigne, excludedFromMargin: c.excludedFromMargin })),
+      ...salairesProjected,
+    ];
 
     // Catégories de charges directes sélectionnables
     const isTransportCat = (cat: string) => /transport|logistique/i.test(cat);

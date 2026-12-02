@@ -69,9 +69,17 @@ export async function GET(req: NextRequest) {
       orderBy: { date: 'desc' },
     });
 
-    // Top 15 fournisseurs (par total HT) — basé sur les charges filtrées
+    // Charges retenues pour les KPIs / tops / comparaisons = celles qui comptent
+    // dans la marge (excludedFromMargin=false). Les opérations bancaires de suivi
+    // (règlements fournisseurs, achats CB...) sont en excludedFromMargin=true pour
+    // éviter la double comptabilité avec les exports K FACTORY : on ne doit PAS les
+    // inclure dans totalHT, topVendors, topCategories ni la comparaison période
+    // précédente. Elles restent visibles dans le tableau (data) pour le suivi.
+    const marginCharges = charges.filter(c => !c.excludedFromMargin);
+
+    // Top 15 fournisseurs (par total HT) — basé sur les charges de marge uniquement
     const vendorMap = new Map<string, { totalHT: number; count: number; category: string; amountTTC: number; }>();
-    for (const c of charges) {
+    for (const c of marginCharges) {
       const name = (c.vendor ?? '').trim() || '(sans fournisseur)';
       const cur = vendorMap.get(name) ?? { totalHT: 0, count: 0, category: c.category, amountTTC: 0 };
       cur.totalHT += c.amountHT;
@@ -79,8 +87,8 @@ export async function GET(req: NextRequest) {
       cur.count += 1;
       vendorMap.set(name, cur);
     }
-    const totalHTAll = charges.reduce((s, c) => s + c.amountHT, 0);
-    const totalTTCAll = charges.reduce((s, c) => s + c.amountTTC, 0);
+    const totalHTAll = marginCharges.reduce((s, c) => s + c.amountHT, 0);
+    const totalTTCAll = marginCharges.reduce((s, c) => s + c.amountTTC, 0);
     const topVendors = Array.from(vendorMap.entries())
       .map(([vendor, d]) => ({
         vendor,
@@ -97,7 +105,7 @@ export async function GET(req: NextRequest) {
     // isDirecte indique si la catégorie est liée à la production/vente (directe)
     // ou de structure (indirecte).
     const categoryMap = new Map<string, { total: number; count: number; vendors: Set<string> }>();
-    for (const c of charges) {
+    for (const c of marginCharges) {
       const cur = categoryMap.get(c.category) ?? { total: 0, count: 0, vendors: new Set<string>() };
       cur.total += c.amountTTC;
       cur.count += 1;
@@ -130,22 +138,25 @@ export async function GET(req: NextRequest) {
     if (prevStart && prevEnd) {
       const prevCharges = await db.charge.findMany({
         where: { date: { gte: prevStart, lte: prevEnd } },
-        select: { amountHT: true, amountTTC: true, allocationMethod: true },
+        select: { amountHT: true, amountTTC: true, allocationMethod: true, excludedFromMargin: true },
       });
-      const prevTotalHT = prevCharges.reduce((s, c) => s + c.amountHT, 0);
-      const prevTotalTTC = prevCharges.reduce((s, c) => s + c.amountTTC, 0);
-      const prevDirect = prevCharges
+      // N'inclut que les charges de marge (excludedFromMargin=false) pour une
+      // comparaison cohérente avec la période courante.
+      const prevMargin = prevCharges.filter(c => !c.excludedFromMargin);
+      const prevTotalHT = prevMargin.reduce((s, c) => s + c.amountHT, 0);
+      const prevTotalTTC = prevMargin.reduce((s, c) => s + c.amountTTC, 0);
+      const prevDirect = prevMargin
         .filter((c) => c.allocationMethod === 'DIRECT')
         .reduce((s, c) => s + c.amountHT, 0);
       previousPeriod = {
         totalHT: prevTotalHT,
         totalTTC: prevTotalTTC,
-        nbCharges: prevCharges.length,
+        nbCharges: prevMargin.length,
         directHT: prevDirect,
         variationHT: totalHTAll - prevTotalHT,
         variationPct: prevTotalHT > 0 ? ((totalHTAll - prevTotalHT) / prevTotalHT) * 100 : 0,
         variationTTC: totalTTCAll - prevTotalTTC,
-        variationNb: charges.length - prevCharges.length,
+        variationNb: marginCharges.length - prevMargin.length,
       };
     }
 
@@ -166,27 +177,43 @@ export async function GET(req: NextRequest) {
       });
       const caHT = sales.reduce((s, s2) => s + s2.amountHT, 0);
       // Pour l'aperçu marge, on n'inclut que les charges effectivement affectées
-      // (excludedFromMargin=false). Les lignes retirées individuellement (ex: un
-      // salaire décoché) ne doivent pas gonfler le total des charges.
-      // NB: les SALAIRES sont une base mensuelle récurrente — on les retire du
-      // tableau filtré par date et on les réinjecte projetés sur la période
-      // (× nbMois) pour que changer de mois ne les fasse pas disparaître et
-      // qu'une période multi-mois multiplie bien la base.
-      const chargesHorsSalaires = charges.filter(c => !isSalairesCat(c.category));
+      // (excludedFromMargin=false).
+      //
+      // SALAIRES: logique hybride pour suivre l'évolution réelle (augmentations,
+      // licenciements) tout en évitant les trous:
+      //  - On sépare les charges de marge en hors-salaires + salaires de la période.
+      //  - Les salaires RÉELS de la période (virements bancaires importés) sont
+      //    utilisés tels quels: ils reflètent la masse salariale du mois.
+      //  - La base projetée (dernier montant connu × nbMois) ne sert qu'à combler
+      //    les mois SANS salaires importés (période future ou mois non encore payé),
+      //    pour que l'aperçu ne tombe pas à 0 sur un mois pas encore soldé.
+      const marginInPeriod = marginCharges; // déjà filtré excludedFromMargin + période
+      const salairesPeriode = marginInPeriod.filter(c => isSalairesCat(c.category));
+      const chargesHorsSalaires = marginInPeriod.filter(c => !isSalairesCat(c.category));
+
       const salairesBase = await getSalairesBase();
       const nbMonths = nbMoisPeriode(currentStart, currentEnd);
-      // Base HT mensuelle projetée, en respectant excludedFromMargin.
-      const salairesHTIncluded = salairesBase
+      const salairesBaseHTMois = salairesBase
         .filter(s => !s.excludedFromMargin)
-        .reduce((s, l) => s + l.amountHT, 0) * nbMonths;
-      const salairesTTCIncluded = salairesBase
+        .reduce((s, l) => s + l.amountHT, 0);
+      const salairesBaseTTCMois = salairesBase
         .filter(s => !s.excludedFromMargin)
-        .reduce((s, l) => s + l.amountTTC, 0) * nbMonths;
+        .reduce((s, l) => s + l.amountTTC, 0);
+
+      // Salaires réels de la période (HT/TTC). Si la période couvre N mois mais
+      // qu'on n'a des salaires que sur M mois, on complète les (N-M) mois manquants
+      // avec la base mensuelle projetée.
+      const salairesReelsHT = salairesPeriode.reduce((s, c) => s + c.amountHT, 0);
+      const salairesReelsTTC = salairesPeriode.reduce((s, c) => s + c.amountTTC, 0);
+      // Nombre de mois couverts par les salaires réels (approx: nb de dates distinctes).
+      const moisAvecSalaires = new Set(salairesPeriode.map(c => `${c.year}-${c.month}`)).size;
+      const moisManquants = Math.max(0, nbMonths - moisAvecSalaires);
+      const salairesHTIncluded = salairesReelsHT + salairesBaseHTMois * moisManquants;
+      const salairesTTCIncluded = salairesReelsTTC + salairesBaseTTCMois * moisManquants;
+
       const chargesHT = chargesHorsSalaires
-        .filter(c => !c.excludedFromMargin)
         .reduce((s, c) => s + c.amountHT, 0) + salairesHTIncluded;
       const chargesTTC = chargesHorsSalaires
-        .filter(c => !c.excludedFromMargin)
         .reduce((s, c) => s + c.amountTTC, 0) + salairesTTCIncluded;
       marginPreview = {
         caHT,
@@ -198,9 +225,11 @@ export async function GET(req: NextRequest) {
       };
     }
 
-    // Série mensuelle: charges par mois (sur la période filtrée) — HT + TTC
+    // Série mensuelle: charges par mois (sur la période filtrée) — HT + TTC.
+    // N'inclut que les charges de marge (excludedFromMargin=false) pour que le
+    // graphique ne soit pas gonflé par les opérations bancaires de suivi.
     const monthlyMap = new Map<string, { year: number; month: number; totalHT: number; totalTTC: number; count: number }>();
-    for (const c of charges) {
+    for (const c of marginCharges) {
       const key = `${c.year}-${c.month}`;
       const m = monthlyMap.get(key) ?? { year: c.year, month: c.month, totalHT: 0, totalTTC: 0, count: 0 };
       m.totalHT += c.amountHT;

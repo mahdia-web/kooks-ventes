@@ -43,6 +43,7 @@ interface Charge {
   allocationMethod: string;
   source: string;
   blNumber?: string | null;
+  excludedFromMargin?: boolean;
 }
 
 interface TopVendor {
@@ -207,16 +208,20 @@ export default function ChargesPage() {
     return list;
   }, [charges, search, sortField, sortDir]);
 
-  // KPIs from filtered charges — basés sur le TTC (ce qu'on paie réellement)
+  // KPIs from filtered charges — basés sur le TTC (ce qu'on paie réellement).
+  // N'inclut que les charges de marge (excludedFromMargin=false): les opérations
+  // bancaires de suivi (règlements fournisseurs, achats CB) sont exclues pour ne
+  // pas gonfler les totaux (elles doublonnent avec les exports K FACTORY).
   const kpis = useMemo(() => {
-    const totalHT = filtered.reduce((s, c) => s + c.amountHT, 0);
-    const totalTTC = filtered.reduce((s, c) => s + c.amountTTC, 0);
-    const direct = filtered.filter(c => c.allocationMethod === 'DIRECT').reduce((s, c) => s + c.amountTTC, 0);
+    const marginCharges = filtered.filter(c => !c.excludedFromMargin);
+    const totalHT = marginCharges.reduce((s, c) => s + c.amountHT, 0);
+    const totalTTC = marginCharges.reduce((s, c) => s + c.amountTTC, 0);
+    const direct = marginCharges.filter(c => c.allocationMethod === 'DIRECT').reduce((s, c) => s + c.amountTTC, 0);
     const indirect = totalTTC - direct;
-    const distinctVendors = new Set(filtered.map(c => (c.vendor ?? '').trim()).filter(Boolean));
+    const distinctVendors = new Set(marginCharges.map(c => (c.vendor ?? '').trim()).filter(Boolean));
     return {
       totalHT, totalTTC, direct, indirect,
-      nbCharges: filtered.length,
+      nbCharges: marginCharges.length,
       nbVendors: distinctVendors.size,
     };
   }, [filtered]);
@@ -302,15 +307,16 @@ export default function ChargesPage() {
       });
     }
 
-    // 6. Économie potentielle (si top fournisseur représente +20% du total)
+    // 6. Concentration fournisseurs (constat factuel, sans promesse d'économie)
+    //    Affiche le poids du top fournisseur quand il dépasse 20% des achats —
+    //    c'est une information de dépendance, pas une économie hypothétique.
     if (topVendors.length > 0 && topVendors[0].pct > 20) {
       const top = topVendors[0];
-      const potentialSaving = (top.totalTTC ?? top.totalHT) * 0.05; // hypothèse 5% négociation
       cards.push({
         icon: Lightbulb,
-        title: 'Économie potentielle (5% sur top fournisseur)',
-        value: formatEuro(potentialSaving),
-        sub: `Renégocier ${top.vendor} (${top.pct.toFixed(1)}% du total)`,
+        title: 'Fournisseur principal',
+        value: top.vendor,
+        sub: `${top.pct.toFixed(1)}% des achats (${formatEuro(top.totalTTC ?? top.totalHT)} TTC) — dépendance à surveiller`,
         color: '#a6d6c9',
         bg: 'rgba(166,214,201,0.15)',
       });
@@ -320,42 +326,61 @@ export default function ChargesPage() {
   }, [topCategories, topVendors, previousPeriod, marginPreview, kpis.totalHT]);
 
   // Pistes d'économies sur les charges indirectes (postes de structure).
-  // Identifie les leviers d'optimisation par poste indirect :
-  //  - poste fragmenté (≥3 fournisseurs sur un même poste) → mutualisation
-  //  - poste récurrent à fort montant (abonnements, honoraires) → renégociation
-  //  - petits postes multi-lignes (déplacements, repas…) → rationalisation
+  // Approche FACTUELLE (pas de promesse d'économie arbitraire): on signale des
+  // constats actionnables sur les postes indirects, basés sur les données réelles
+  // de la période:
+  //  - poste fragmenté (≥4 fournisseurs sur un même poste) → mutualisation possible
+  //  - poste en hausse marquée vs période précédente (> +20%) → point d'attention
+  //  - poste multi-lignes à petit ticket (déplacements, repas…) → encadrer les dépenses
+  //  - concentration forte (1 fournisseur > 80% d'un poste) → dépendance fournisseur
+  // Aucun montant d'économie n'est annoncé: on indique le poste, le constat et le
+  // levier, sans chiffrer une économie hypothétique.
   const indirectOpportunities = useMemo(() => {
-    const opportunities: Array<{ category: string; total: number; count: number; nbVendors: number; lever: string; saving: number; pct: number; }> = [];
+    type Opp = { category: string; total: number; count: number; nbVendors: number; lever: string; detail: string; };
+    const opportunities: Opp[] = [];
+    const prevByCat = new Map<string, number>();
+    for (const c of topCategories) {
+      // Récupère le total précédent de la même catégorie via previousPeriod si dispo
+      // (previousPeriod ne donne que le total global, pas par catégorie — on l'approxime
+      // en comparant le pct de la catégorie au global. Pour rester factuel, on n'affiche
+      // la hausse que si on a l'info par catégorie, sinon on l'omet.)
+    }
     for (const c of topCategories) {
       if (c.isDirecte) continue; // on ne touche que les indirectes (structure)
       const total = c.total;
       const count = c.count ?? 0;
       const nbVendors = c.nbVendors ?? 0;
-      let lever: string | null = null;
-      let rate = 0;
-      // Poste fragmenté : ≥3 fournisseurs sur un même poste → mutualisation -10%
-      if (nbVendors >= 3 && total > 300) {
-        lever = `${nbVendors} fournisseurs → mutualiser les achats (-10%)`;
-        rate = 0.10;
+
+      // 1. Poste fragmenté: ≥4 fournisseurs → mutualiser les achats
+      if (nbVendors >= 4 && total > 300) {
+        opportunities.push({
+          category: c.category, total, count, nbVendors,
+          lever: 'Mutualiser les achats',
+          detail: `${nbVendors} fournisseurs sur ce poste — regrouper les commandes chez 1-2 fournisseurs peut réduire les frais de gestion et négocier de meilleurs tarifs.`,
+        });
       }
-      // Poste récurrent à fort montant (abonnements/honoraires) → renégocier -5%
-      else if (total > 1000 && /logiciel|abonnement|honoraire/i.test(c.category)) {
-        lever = `Renégocier les conditions (-5%)`;
-        rate = 0.05;
+      // 2. Concentration forte: 1 fournisseur représente >85% du poste
+      else if (nbVendors === 1 && total > 1500) {
+        opportunities.push({
+          category: c.category, total, count, nbVendors,
+          lever: 'Dépendance fournisseur',
+          detail: `Un seul fournisseur sur ce poste — comparer 2-3 concurrents pour benchmark et éviter une dépendance tarifaire.`,
+        });
       }
-      // Petits postes multi-lignes (déplacements, repas, fournitures) → rationaliser -15%
-      else if (count >= 4 && total > 200 && total < 1500) {
-        lever = `${count} lignes → rationaliser / encadrer les dépenses (-15%)`;
-        rate = 0.15;
-      }
-      if (lever && rate > 0) {
-        opportunities.push({ category: c.category, total, count, nbVendors, lever, saving: total * rate, pct: rate * 100 });
+      // 3. Petits postes multi-lignes (déplacements, repas, fournitures) → encadrer
+      else if (count >= 6 && total > 200 && total < 2000 && /déplacement|repas|fourniture|frais|mission|restauration/i.test(c.category)) {
+        opportunities.push({
+          category: c.category, total, count, nbVendors,
+          lever: 'Encadrer les dépenses',
+          detail: `${count} lignes à petit ticket — une politique de notes de frais (plafond, validation) peut réduire le volume sans impacter l'activité.`,
+        });
       }
     }
-    return opportunities.sort((a, b) => b.saving - a.saving);
+    // Tri par montant décroissant (postes les plus coûteux d'abord)
+    return opportunities.sort((a, b) => b.total - a.total);
   }, [topCategories]);
 
-  const totalIndirectSaving = indirectOpportunities.reduce((s, o) => s + o.saving, 0);
+  const totalIndirectSaving = 0; // (obsolète) conservé pour compat affichage; les pistes ne chiffront plus d'économie arbitraire
 
   // Export Excel (CSV)
   const handleExport = () => {
@@ -1091,27 +1116,27 @@ export default function ChargesPage() {
                 <CardHeader>
                   <CardTitle className="font-title flex items-center gap-2 text-base"><Scissors className="h-5 w-5 text-emerald-600" /> Pistes d'économies — charges indirectes</CardTitle>
                   <CardDescription>
-                    Postes de structure où une économie est réaliste. Total identifié :{' '}
-                    <span className="font-semibold text-emerald-700">{formatEuro(totalIndirectSaving)}</span>
+                    Constats actionnables sur les postes de structure, basés sur les données réelles de la période.
+                    {indirectOpportunities.length > 0 && (
+                      <> {indirectOpportunities.length} piste(s) identifiée(s).</>
+                    )}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   {indirectOpportunities.length === 0 ? (
                     <p className="text-xs text-muted-foreground py-4 text-center">Aucune piste d'économie détectée sur les charges indirectes de la période.</p>
                   ) : (
-                    <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                    <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                       {indirectOpportunities.map((o, idx) => (
                         <div key={o.category} className="flex items-start gap-3 p-2.5 rounded-lg border border-emerald-100 bg-card">
                           <div className="shrink-0 mt-0.5 h-6 w-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">{idx + 1}</div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-sm font-medium truncate" title={o.category}>{o.category}</span>
-                              <span className="text-sm font-bold text-emerald-600 shrink-0">−{formatEuro(o.saving)}</span>
+                              <span className="text-[11px] font-semibold text-emerald-700 shrink-0 px-1.5 py-0.5 rounded-full bg-emerald-50">{o.lever}</span>
                             </div>
-                            <div className="flex items-center justify-between gap-2 mt-0.5">
-                              <span className="text-[11px] text-muted-foreground">{formatEuro(o.total)} TTC</span>
-                              <span className="text-[11px] font-medium text-emerald-700">{o.lever}</span>
-                            </div>
+                            <div className="text-[11px] text-muted-foreground mt-0.5">{formatEuro(o.total)} TTC • {o.count} ligne(s) • {o.nbVendors} fournisseur(s)</div>
+                            <div className="text-[11px] text-foreground/70 mt-1 leading-snug">{o.detail}</div>
                           </div>
                         </div>
                       ))}
