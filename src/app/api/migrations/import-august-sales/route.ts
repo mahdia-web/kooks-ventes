@@ -47,7 +47,7 @@ interface IncomingVente {
 
 function isCoop(name: string): boolean {
   const n = name.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[''`]/g, '');
-  const tokens = ['SCAPEST', 'SCAOUEST', 'SCACHAP', 'SCADIF', 'SCAPNOR', 'SCAPDR', 'SCARA', 'ALDOUEST', 'OTERA', 'COOPERATIVE', 'CENTRA APPROVI', 'FRANPRIX', 'MONOPRIX EXPLOITATION', 'SUPPLY CHAIN'];
+  const tokens = ['SCAPEST', 'SCAOUEST', 'SCACHAP', 'SCADIF', 'SCAPNOR', 'SCAPDR', 'SCARA', 'ALDOUEST', 'OTERA', 'COOPERATIVE', 'CENTRA APPROVI', 'FRANPRIX', 'MONOPRIX EXPLOITATION', 'SUPPLY CHAIN', 'LECASUD', 'SCOP'];
   return tokens.some(t => n.includes(t));
 }
 
